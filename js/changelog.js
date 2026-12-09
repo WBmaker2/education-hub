@@ -6,5 +6,6 @@ export const CHANGELOG_HTML = `
     <li>과목·학년·유형 필터와 업데이트 내역 모달 추가</li>
     <li>배포 완료: https://wbmaker2.github.io/education-hub/</li>
     <li>G02 어휘·독해 플래시카드 연결 완료: https://wbmaker2.github.io/flashcards/</li>
+    <li>G03 교과서 워크시트 스튜디오 연결 완료 (Phase 1 완료): https://wbmaker2.github.io/worksheet-studio/</li>
   </ul>
 `;

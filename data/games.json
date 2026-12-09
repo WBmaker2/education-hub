@@ -2,7 +2,7 @@
   "games": [
     { "id": "math-arena", "title": "수학 아레나 배틀", "phase": 1, "status": "live", "url": "https://wbmaker2.github.io/math-arena/", "subjects": ["수학"], "grades": ["초등 3~6"], "type": "퀴즈", "summary": "제한 시간 안에 문제를 풀며 콤보를 쌓는 배틀 게임" },
     { "id": "flashcards", "title": "어휘·독해 플래시카드", "phase": 1, "status": "live", "url": "https://wbmaker2.github.io/flashcards/", "subjects": ["국어", "영어"], "grades": ["초등 3~6", "중등"], "type": "퀴즈", "summary": "카드 뒤집기와 매칭으로 어휘와 독해를 익히는 게임" },
-    { "id": "worksheet-studio", "title": "교과서 워크시트 스튜디오", "phase": 1, "status": "planned", "url": null, "subjects": ["국어", "수학", "과학"], "grades": ["초등 3~6"], "type": "퀴즈", "summary": "교과서 단원별 문제를 뽑아 인쇄용 워크시트로 만드는 도구" },
+    { "id": "worksheet-studio", "title": "교과서 워크시트 스튜디오", "phase": 1, "status": "live", "url": "https://wbmaker2.github.io/worksheet-studio/", "subjects": ["국어", "수학", "과학"], "grades": ["초등 3~6"], "type": "퀴즈", "summary": "교과서 단원별 문제를 뽑아 인쇄용 워크시트로 만드는 도구" },
     { "id": "data-detective", "title": "데이터 탐정 통계 놀이", "phase": 2, "status": "planned", "url": null, "subjects": ["수학"], "grades": ["초등 5~6", "중등"], "type": "시뮬레이션", "summary": "데이터를 모아 차트로 읽고 추세를 맞히는 탐정 게임" },
     { "id": "rhythm-math", "title": "리듬 수학 게임", "phase": 2, "status": "planned", "url": null, "subjects": ["수학"], "grades": ["초등 3~6"], "type": "퀴즈", "summary": "비트에 맞춰 계산하고 타이밍 점수를 쌓는 리듬 게임" },
     { "id": "story-adventure", "title": "분기 스토리 어드벤처", "phase": 3, "status": "planned", "url": null, "subjects": ["국어"], "grades": ["초등 3~6", "중등"], "type": "스토리", "summary": "선택에 따라 전개가 갈리는 분기 스토리 어드벤처" },
