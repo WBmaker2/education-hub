@@ -7,3 +7,4 @@
 - 배포 완료: https://wbmaker2.github.io/education-hub/
 - G02 어휘·독해 플래시카드 연결 완료: https://wbmaker2.github.io/flashcards/
 - G03 교과서 워크시트 스튜디오 연결 완료 (Phase 1 완료): https://wbmaker2.github.io/worksheet-studio/
+- G04 데이터 탐정 통계 놀이 연결 완료: https://wbmaker2.github.io/data-detective/
