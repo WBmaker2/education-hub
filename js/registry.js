@@ -1,0 +1,44 @@
+// 허브 등록부(games.json) 검증·필터 순수 함수. 브라우저와 Node 테스트가 함께 쓴다.
+
+const STATUSES = ['planned', 'in-dev', 'live'];
+
+export function validateGames(data) {
+  const errors = [];
+  if (!data || !Array.isArray(data.games)) {
+    return { ok: false, errors: ['games 배열이 없습니다.'] };
+  }
+  const seen = new Set();
+  for (const [i, g] of data.games.entries()) {
+    const at = `games[${i}](${g?.id ?? '?'})`;
+    if (!g || typeof g !== 'object') { errors.push(`${at}: 객체가 아닙니다.`); continue; }
+    if (!g.id) errors.push(`${at}: id가 없습니다.`);
+    else if (seen.has(g.id)) errors.push(`${at}: 중복 id입니다.`);
+    else seen.add(g.id);
+    if (!g.title) errors.push(`${at}: title이 없습니다.`);
+    if (!STATUSES.includes(g.status)) errors.push(`${at}: status는 ${STATUSES.join('/')} 중 하나여야 합니다.`);
+    if (g.status === 'live' && !g.url) errors.push(`${at}: live 상태인데 url이 없습니다.`);
+    if (!Array.isArray(g.subjects) || g.subjects.length === 0) errors.push(`${at}: subjects가 없습니다.`);
+    if (!Array.isArray(g.grades) || g.grades.length === 0) errors.push(`${at}: grades가 없습니다.`);
+    if (!g.type) errors.push(`${at}: type이 없습니다.`);
+    if (!g.summary) errors.push(`${at}: summary가 없습니다.`);
+  }
+  return { ok: errors.length === 0, errors };
+}
+
+function match(value, list) {
+  return !value || value === '전체' || list.includes(value);
+}
+
+export function filterGames(games, { subject, grade, type } = {}) {
+  return games.filter((g) =>
+    match(subject, g.subjects) && match(grade, g.grades) && match(type, [g.type]));
+}
+
+export function collectOptions(games) {
+  const pick = (fn) => [...new Set(games.flatMap(fn))];
+  return {
+    subjects: pick((g) => g.subjects),
+    grades: pick((g) => g.grades),
+    types: pick((g) => [g.type]),
+  };
+}

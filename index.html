@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>교육 게임 허브</title>
+  <meta name="description" content="교육용 게임 10종을 한곳에서 찾는 허브">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#games-heading">게임 목록으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="mark"><span class="mark-num">10</span> 교육 게임 허브</p>
+      <button type="button" id="changelog-open" class="btn btn-ghost">업데이트 내역</button>
+    </div>
+    <div class="wrap">
+      <h1>공부하는 게임들,<br>한곳에 모아 두었어요.</h1>
+      <p class="lede">과목별 교육 게임 10종을 이 허브에서 찾습니다. 카드를 눌러 바로 게임으로 이동하세요.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="filter-form" class="filters" aria-label="게임 필터">
+      <div class="field">
+        <label for="filter-subject">과목</label>
+        <select id="filter-subject" name="subject"></select>
+      </div>
+      <div class="field">
+        <label for="filter-grade">학년</label>
+        <select id="filter-grade" name="grade"></select>
+      </div>
+      <div class="field">
+        <label for="filter-type">유형</label>
+        <select id="filter-type" name="type"></select>
+      </div>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+    </form>
+
+    <h2 id="games-heading" class="visually-hidden" tabindex="-1">게임 목록</h2>
+    <p id="load-error" class="load-error" hidden>게임 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
+    <ul id="game-list" class="game-grid"></ul>
+    <p id="empty-message" class="empty-message" hidden>조건에 맞는 게임이 없습니다. 필터를 바꿔 보세요.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>교육 게임 허브 — 각 게임은 독립 페이지로 열립니다.</p>
+      <p id="footer-status"></p>
+    </div>
+  </footer>
+
+  <dialog id="changelog-dialog" aria-labelledby="changelog-title">
+    <div class="dialog-head">
+      <h2 id="changelog-title">업데이트 내역</h2>
+      <button type="button" id="changelog-close" class="btn btn-ghost">닫기</button>
+    </div>
+    <div id="changelog-body" class="dialog-body"></div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

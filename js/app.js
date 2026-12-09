@@ -1,0 +1,118 @@
+import { validateGames, filterGames, collectOptions } from './registry.js';
+import { CHANGELOG_HTML } from './changelog.js';
+
+const els = {
+  list: document.querySelector('#game-list'),
+  error: document.querySelector('#load-error'),
+  empty: document.querySelector('#empty-message'),
+  count: document.querySelector('#result-count'),
+  subject: document.querySelector('#filter-subject'),
+  grade: document.querySelector('#filter-grade'),
+  type: document.querySelector('#filter-type'),
+  footerStatus: document.querySelector('#footer-status'),
+  dialog: document.querySelector('#changelog-dialog'),
+  dialogBody: document.querySelector('#changelog-body'),
+};
+
+let games = [];
+
+function fillSelect(select, options) {
+  select.replaceChildren(new Option('전체', '전체'));
+  for (const o of options) select.add(new Option(o, o));
+}
+
+function cardElement(game, index) {
+  const li = document.createElement('li');
+  const live = game.status === 'live' && game.url;
+  li.className = `game-card${live ? '' : ' is-planned'}`;
+
+  const idx = document.createElement('p');
+  idx.className = 'index';
+  idx.setAttribute('aria-hidden', 'true');
+  idx.textContent = String(index + 1).padStart(2, '0');
+
+  const title = document.createElement('h3');
+  title.textContent = game.title;
+
+  const summary = document.createElement('p');
+  summary.className = 'summary';
+  summary.textContent = live ? game.summary : '준비 중입니다. 곧 만나요.';
+
+  const tags = document.createElement('ul');
+  tags.className = 'tags';
+  for (const t of [...game.subjects, ...game.grades, game.type]) {
+    const tag = document.createElement('li');
+    tag.className = 'tag';
+    tag.textContent = t;
+    tags.append(tag);
+  }
+
+  const phase = document.createElement('p');
+  phase.className = 'phase-note';
+  phase.textContent = `Phase ${game.phase}`;
+
+  li.append(idx, title, summary, tags, phase);
+
+  if (live) {
+    const link = document.createElement('a');
+    link.className = 'btn btn-start btn-pulse';
+    link.href = game.url;
+    link.textContent = '게임 시작';
+    link.setAttribute('aria-label', `${game.title} 시작하기`);
+    li.append(link);
+  } else {
+    const badge = document.createElement('p');
+    badge.className = 'badge';
+    badge.textContent = game.status === 'in-dev' ? '개발 중' : '준비 중';
+    li.append(badge);
+  }
+  return li;
+}
+
+function render() {
+  const filtered = filterGames(games, {
+    subject: els.subject.value,
+    grade: els.grade.value,
+    type: els.type.value,
+  });
+  // 카드 인덱스는 전체 목록 기준 번호를 유지한다 (필터와 무관하게 01~10).
+  els.list.replaceChildren(
+    ...filtered.map((g) => cardElement(g, games.indexOf(g))),
+  );
+  els.empty.hidden = filtered.length > 0;
+  els.count.textContent = `게임 ${filtered.length}종`;
+}
+
+async function init() {
+  els.dialogBody.innerHTML = CHANGELOG_HTML;
+  document.querySelector('#changelog-open').addEventListener('click', () => els.dialog.showModal());
+  document.querySelector('#changelog-close').addEventListener('click', () => els.dialog.close());
+  els.dialog.addEventListener('click', (e) => { if (e.target === els.dialog) els.dialog.close(); });
+
+  try {
+    const res = await fetch('data/games.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const { ok, errors } = validateGames(data);
+    if (!ok) throw new Error(errors.join(' / '));
+    games = data.games;
+
+    const opts = collectOptions(games);
+    fillSelect(els.subject, opts.subjects);
+    fillSelect(els.grade, opts.grades);
+    fillSelect(els.type, opts.types);
+    for (const sel of [els.subject, els.grade, els.type]) {
+      sel.addEventListener('change', render);
+    }
+    document.querySelector('#filter-form').addEventListener('submit', (e) => e.preventDefault());
+
+    render();
+    const liveCount = games.filter((g) => g.status === 'live').length;
+    els.footerStatus.textContent = `연결된 게임 ${liveCount}종 · 전체 ${games.length}종`;
+  } catch (err) {
+    console.error(err);
+    els.error.hidden = false;
+  }
+}
+
+init();

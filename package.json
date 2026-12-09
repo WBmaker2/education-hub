@@ -1,0 +1,6 @@
+{
+  "name": "education-hub",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}
