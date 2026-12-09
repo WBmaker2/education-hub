@@ -5,5 +5,6 @@ export const CHANGELOG_HTML = `
     <li>허브 개설: 게임 카드 10종(수학 아레나 배틀 연결 완료, 나머지 9종 준비 중) 표시</li>
     <li>과목·학년·유형 필터와 업데이트 내역 모달 추가</li>
     <li>배포 완료: https://wbmaker2.github.io/education-hub/</li>
+    <li>G02 어휘·독해 플래시카드 연결 완료: https://wbmaker2.github.io/flashcards/</li>
   </ul>
 `;
