@@ -9,5 +9,6 @@ export const CHANGELOG_HTML = `
     <li>G03 교과서 워크시트 스튜디오 연결 완료 (Phase 1 완료): https://wbmaker2.github.io/worksheet-studio/</li>
     <li>G04 데이터 탐정 통계 놀이 연결 완료: https://wbmaker2.github.io/data-detective/</li>
     <li>G05 리듬 수학 게임 연결 완료 (Phase 2 완료): https://wbmaker2.github.io/rhythm-math/</li>
+    <li>G06 분기 스토리 어드벤처 연결 완료: https://wbmaker2.github.io/story-adventure/</li>
   </ul>
 `;

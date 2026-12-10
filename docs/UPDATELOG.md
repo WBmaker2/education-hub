@@ -9,3 +9,5 @@
 - G03 교과서 워크시트 스튜디오 연결 완료 (Phase 1 완료): https://wbmaker2.github.io/worksheet-studio/
 - G04 데이터 탐정 통계 놀이 연결 완료: https://wbmaker2.github.io/data-detective/
 - G05 리듬 수학 게임 연결 완료 (Phase 2 완료): https://wbmaker2.github.io/rhythm-math/
+- G06 분기 스토리 어드벤처 연결 완료: https://wbmaker2.github.io/story-adventure/
+- 공통 코드 백포트 예정: 스토리 플레이어 엔진(`js/story-engine.js`)을 G10 착수 시 shared로 승격
