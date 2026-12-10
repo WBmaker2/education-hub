@@ -142,3 +142,13 @@ dialog::backdrop { background: rgba(17, 17, 17, 0.55); }
 .curated { margin-top: 1.25rem; }
 .curated h2 { font-size: 1.3rem; margin: 0 0 0.75rem; }
 .curated-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* 프로필·진도 입출력 (Task 2) */
+.profile-select {
+  font: inherit; font-weight: 700; min-height: 48px; padding: 0.4rem 0.7rem;
+  border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink);
+}
+#progress-import-text {
+  width: 100%; font: inherit; min-height: 8rem; margin-top: 0.5rem;
+  border: 2px solid var(--ink); border-radius: 10px; padding: 0.7rem;
+}

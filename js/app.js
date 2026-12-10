@@ -1,7 +1,8 @@
 import { validateGames, filterGames, collectOptions, searchGames, curatedStarters } from './registry.js';
 import { CHANGELOG_HTML } from './changelog.js';
-import { registerServiceWorker } from './pwa.js';
+import { registerServiceWorker, initPwa } from './pwa.js';
 import { progressFromUrl, loadHubProgress, saveHubProgress, mergeProgressWithMeta, sortByRecent, progressLabel, clearHubProgress, dashboardSummary } from './hub-progress.js';
+import { createProfile, listProfiles, selectProfile, currentProfileId, deleteProfile, exportProgress, importProgress, migrateLegacy, loadProfileProgress, saveProfileProgress } from './profiles.js';
 
 const els = {
   list: document.querySelector('#game-list'),
@@ -116,9 +117,11 @@ async function init() {
     hubProgress = {};
     render();
   });
+  setupProfileUi();
+  loadActiveProgress();
   // 게임이 돌려준 진도 파라미터를 저장된 진행률에 병합한다.
-  hubProgress = mergeProgressWithMeta(loadHubProgress(globalThis.localStorage ?? { getItem: () => null, setItem: () => {} }), progressFromUrl());
-  saveHubProgress(globalThis.localStorage ?? { getItem: () => null, setItem: () => {} }, hubProgress);
+  hubProgress = mergeProgressWithMeta(hubProgress, progressFromUrl());
+  persistProgress();
   els.dialogBody.innerHTML = CHANGELOG_HTML;
   document.querySelector('#changelog-open').addEventListener('click', () => els.dialog.showModal());
   document.querySelector('#changelog-close').addEventListener('click', () => els.dialog.close());
@@ -156,7 +159,7 @@ async function init() {
 }
 
 init();
-registerServiceWorker();
+initPwa();
 
 function renderCurated() {
   const section = document.querySelector('#curated-section');
@@ -175,4 +178,107 @@ function renderCurated() {
     li.append(a);
     return li;
   }));
+}
+
+// ---------- 프로필·진도 입출력 (Task 2) ----------
+
+function profileStorage() {
+  return globalThis.localStorage ?? { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+}
+
+function refreshProfileSelect() {
+  const sel = document.querySelector('#profile-select');
+  if (!sel) return;
+  const storage = profileStorage();
+  const list = listProfiles(storage);
+  const current = currentProfileId(storage);
+  sel.replaceChildren(...list.map((p) => {
+    const opt = document.createElement('option');
+    opt.value = p.id;
+    opt.textContent = p.name;
+    if (p.id === current) opt.selected = true;
+    return opt;
+  }));
+  if (list.length === 0) {
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = '프로필 없음 (기본)';
+    sel.append(opt);
+  }
+}
+
+function loadActiveProgress() {
+  const storage = profileStorage();
+  migrateLegacy(storage);
+  const id = currentProfileId(storage);
+  if (id) {
+    hubProgress = loadProfileProgress(storage, id);
+  } else {
+    hubProgress = loadHubProgress(storage);
+  }
+  return id;
+}
+
+function persistProgress() {
+  const storage = profileStorage();
+  const id = currentProfileId(storage);
+  if (id) saveProfileProgress(storage, id, hubProgress);
+  saveHubProgress(storage, hubProgress);
+}
+
+function setupProfileUi() {
+  const storage = profileStorage();
+  migrateLegacy(storage);
+  refreshProfileSelect();
+
+  document.querySelector('#profile-add')?.addEventListener('click', () => {
+    // 별명/번호를 권장한다 (실명 금지 아님, 안내만)
+    const name = globalThis.prompt?.('프로필 별명이나 번호를 입력하세요 (예: 토끼반-3)');
+    if (!name) return;
+    const profile = createProfile(storage, name);
+    selectProfile(storage, profile.id);
+    hubProgress = {};
+    refreshProfileSelect();
+    render();
+  });
+
+  document.querySelector('#profile-select')?.addEventListener('change', (e) => {
+    selectProfile(storage, e.target.value);
+    loadActiveProgress();
+    render();
+  });
+
+  document.querySelector('#progress-export')?.addEventListener('click', async () => {
+    const id = currentProfileId(storage);
+    const text = id ? exportProgress(storage, id) : JSON.stringify(hubProgress, null, 2);
+    try {
+      await navigator.clipboard.writeText(text);
+      els.footerStatus.textContent = '진도를 클립보드에 복사했어요. 다른 기기에서 가져오기 하세요.';
+    } catch {
+      els.footerStatus.textContent = '복사하지 못했어요. 브라우저 권한을 확인하세요.';
+    }
+  });
+
+  const dialog = document.querySelector('#progress-dialog');
+  document.querySelector('#progress-import-open')?.addEventListener('click', () => dialog?.showModal());
+  document.querySelector('#progress-dialog-close')?.addEventListener('click', () => dialog?.close());
+  document.querySelector('#progress-import')?.addEventListener('click', () => {
+    const text = document.querySelector('#progress-import-text').value;
+    const status = document.querySelector('#progress-import-status');
+    let id = currentProfileId(storage);
+    if (!id) {
+      const profile = createProfile(storage, '가져온 프로필');
+      selectProfile(storage, profile.id);
+      id = profile.id;
+      refreshProfileSelect();
+    }
+    const result = importProgress(storage, id, text);
+    if (!result.ok) {
+      status.textContent = `가져오기 실패: ${result.errors.join(' ')}`;
+      return;
+    }
+    loadActiveProgress();
+    status.textContent = '가져오기 완료.';
+    render();
+  });
 }

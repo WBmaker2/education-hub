@@ -16,6 +16,11 @@
     <div class="wrap header-row">
       <p class="mark"><span class="mark-num">10</span> 교육 게임 허브</p>
       <span class="header-actions">
+        <label class="visually-hidden" for="profile-select">프로필 선택</label>
+        <select id="profile-select" class="profile-select"></select>
+        <button type="button" id="profile-add" class="btn btn-ghost">프로필 추가</button>
+        <button type="button" id="progress-export" class="btn btn-ghost">진도 내보내기</button>
+        <button type="button" id="progress-import-open" class="btn btn-ghost">진도 가져오기</button>
         <button type="button" id="progress-reset" class="btn btn-ghost">진도 초기화</button>
         <button type="button" id="changelog-open" class="btn btn-ghost">업데이트 내역</button>
       </span>
@@ -64,6 +69,21 @@
       <p id="footer-status"></p>
     </div>
   </footer>
+
+  <dialog id="progress-dialog" aria-labelledby="progress-dialog-title">
+    <div class="dialog-head">
+      <h2 id="progress-dialog-title">진도 가져오기</h2>
+      <button type="button" id="progress-dialog-close" class="btn btn-ghost">닫기</button>
+    </div>
+    <div class="dialog-body">
+      <label for="progress-import-text">내보낸 진도 JSON을 붙여넣으세요</label>
+      <textarea id="progress-import-text" rows="6"></textarea>
+      <p id="progress-import-status" class="status-text" aria-live="polite"></p>
+      <div class="button-row">
+        <button type="button" id="progress-import" class="btn btn-start">가져오기</button>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="changelog-dialog" aria-labelledby="changelog-title">
     <div class="dialog-head">
