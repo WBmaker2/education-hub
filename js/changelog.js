@@ -10,5 +10,6 @@ export const CHANGELOG_HTML = `
     <li>G04 데이터 탐정 통계 놀이 연결 완료: https://wbmaker2.github.io/data-detective/</li>
     <li>G05 리듬 수학 게임 연결 완료 (Phase 2 완료): https://wbmaker2.github.io/rhythm-math/</li>
     <li>G06 분기 스토리 어드벤처 연결 완료: https://wbmaker2.github.io/story-adventure/</li>
+    <li>G07 가상 과학 실험실 연결 완료 (Phase 3 완료): https://wbmaker2.github.io/science-lab/</li>
   </ul>
 `;

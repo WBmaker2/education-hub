@@ -11,3 +11,4 @@
 - G05 리듬 수학 게임 연결 완료 (Phase 2 완료): https://wbmaker2.github.io/rhythm-math/
 - G06 분기 스토리 어드벤처 연결 완료: https://wbmaker2.github.io/story-adventure/
 - 공통 코드 백포트 예정: 스토리 플레이어 엔진(`js/story-engine.js`)을 G10 착수 시 shared로 승격
+- G07 가상 과학 실험실 연결 완료 (Phase 3 완료): https://wbmaker2.github.io/science-lab/
