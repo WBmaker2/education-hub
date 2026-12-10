@@ -1,7 +1,7 @@
-import { validateGames, filterGames, collectOptions } from './registry.js';
+import { validateGames, filterGames, collectOptions, searchGames, curatedStarters } from './registry.js';
 import { CHANGELOG_HTML } from './changelog.js';
 import { registerServiceWorker } from './pwa.js';
-import { progressFromUrl, loadHubProgress, saveHubProgress, mergeProgress } from './progress.js';
+import { progressFromUrl, loadHubProgress, saveHubProgress, mergeProgressWithMeta, sortByRecent, progressLabel, clearHubProgress, dashboardSummary } from './hub-progress.js';
 
 const els = {
   list: document.querySelector('#game-list'),
@@ -72,7 +72,8 @@ function cardElement(game, index) {
     bar.append(fill);
     const label = document.createElement('p');
     label.className = 'progress-label';
-    label.textContent = pct >= 100 ? '완료했어요!' : `진행률 ${pct}%`;
+    const at = hubProgress.meta?.[game.id]?.at;
+    label.textContent = progressLabel(pct) + (at ? ` · 마지막 플레이 ${at}` : '');
     li.append(bar, label);
   }
 
@@ -93,7 +94,10 @@ function cardElement(game, index) {
 }
 
 function render() {
-  const filtered = filterGames(games, {
+  // 최근 플레이한 게임을 앞서 보여 준다 (필터 결과 안에서만 정렬)
+  const ordered = sortByRecent(games, hubProgress.meta ?? {});
+  const searched = searchGames(ordered, document.querySelector('#filter-search')?.value ?? '');
+  const filtered = filterGames(searched, {
     subject: els.subject.value,
     grade: els.grade.value,
     type: els.type.value,
@@ -107,8 +111,13 @@ function render() {
 }
 
 async function init() {
+  document.querySelector('#progress-reset')?.addEventListener('click', () => {
+    clearHubProgress(globalThis.localStorage ?? { removeItem: () => {} });
+    hubProgress = {};
+    render();
+  });
   // 게임이 돌려준 진도 파라미터를 저장된 진행률에 병합한다.
-  hubProgress = mergeProgress(loadHubProgress(globalThis.localStorage ?? { getItem: () => null, setItem: () => {} }), progressFromUrl());
+  hubProgress = mergeProgressWithMeta(loadHubProgress(globalThis.localStorage ?? { getItem: () => null, setItem: () => {} }), progressFromUrl());
   saveHubProgress(globalThis.localStorage ?? { getItem: () => null, setItem: () => {} }, hubProgress);
   els.dialogBody.innerHTML = CHANGELOG_HTML;
   document.querySelector('#changelog-open').addEventListener('click', () => els.dialog.showModal());
@@ -133,8 +142,13 @@ async function init() {
     document.querySelector('#filter-form').addEventListener('submit', (e) => e.preventDefault());
 
     render();
+    renderCurated();
+    document.querySelector('#filter-search')?.addEventListener('input', render);
     const liveCount = games.filter((g) => g.status === 'live').length;
-    els.footerStatus.textContent = `연결된 게임 ${liveCount}종 · 전체 ${games.length}종`;
+    const summary = dashboardSummary(hubProgress, games.length);
+    els.footerStatus.textContent = summary.started > 0
+      ? `연결된 게임 ${liveCount}종 · 시작한 게임 ${summary.started}종 · 완료 ${summary.completed}종`
+      : `연결된 게임 ${liveCount}종 · 전체 ${games.length}종`;
   } catch (err) {
     console.error(err);
     els.error.hidden = false;
@@ -143,3 +157,22 @@ async function init() {
 
 init();
 registerServiceWorker();
+
+function renderCurated() {
+  const section = document.querySelector('#curated-section');
+  const list = document.querySelector('#curated-list');
+  if (!section || !list) return;
+  const starters = curatedStarters(games, 3);
+  if (starters.length === 0) { section.hidden = true; return; }
+  section.hidden = false;
+  list.replaceChildren(...starters.map((g) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.className = 'btn btn-start btn-pulse';
+    a.href = g.url;
+    a.textContent = `${g.title} 시작하기`;
+    a.setAttribute('aria-label', `${g.title} 시작하기`);
+    li.append(a);
+    return li;
+  }));
+}

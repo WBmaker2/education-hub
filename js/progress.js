@@ -1,4 +1,6 @@
-// 허브 진도 파서 (스위트 공용 모듈 스냅샷). ?progress=<id>:<0-100>을 읽는다.
+// 허브 진도 보고 (스위트 공용 모듈 스냅샷).
+// 게임은 허브로 돌아가는 링크에 ?progress=<id>:<0-100>을 붙여 완료 상태를 돌려준다.
+// 허브는 이 파라미터를 읽어 카드 진행률을 표시한다 (설계 §12 확장 방식).
 
 export function parseProgressParam(search) {
   const params = new URLSearchParams(search ?? '');
@@ -17,28 +19,23 @@ export function progressFromUrl(url = globalThis.location?.search ?? '') {
   return parseProgressParam(url);
 }
 
-const STORAGE_KEY = 'education-hub:v1';
+function hubLinks() {
+  return document.querySelectorAll('a[href*="education-hub"]');
+}
 
-export function loadHubProgress(storage) {
-  try {
-    const raw = storage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
+export function reportProgress(id, percent) {
+  const p = Math.max(0, Math.min(100, Math.round(percent)));
+  for (const link of hubLinks()) {
+    try {
+      const url = new URL(link.href);
+      url.searchParams.set('progress', `${id}:${p}`);
+      link.href = url.toString();
+    } catch {
+      // 잘못된 href는 무시
+    }
   }
 }
 
-export function saveHubProgress(storage, progress) {
-  try {
-    storage.setItem(STORAGE_KEY, JSON.stringify(progress));
-  } catch {
-    // 저장 실패는 무시 (표시만으로 충분)
-  }
-}
-
-export function mergeProgress(saved, incoming) {
-  if (!incoming) return saved;
-  const prev = saved[incoming.id] ?? 0;
-  if (incoming.percent <= prev) return saved;
-  return { ...saved, [incoming.id]: incoming.percent };
+export function reportComplete(id) {
+  reportProgress(id, 100);
 }

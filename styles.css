@@ -113,6 +113,12 @@ body {
 .site-footer { border-top: 3px solid var(--ink); padding: 1.25rem 0 2rem; }
 .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
 .footer-row p { margin: 0; }
+.header-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.progress-bar {
+  height: 12px; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: #fff;
+}
+.progress-fill { height: 100%; background: var(--accent); }
+.progress-label { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
 
 /* Dialog */
 dialog {
@@ -126,3 +132,13 @@ dialog::backdrop { background: rgba(17, 17, 17, 0.55); }
 .dialog-head h2 { margin: 0; font-size: 1.4rem; }
 .dialog-body { padding: 0.5rem 1.25rem 1.25rem; }
 .dialog-body h3 { margin-bottom: 0.25rem; }
+
+/* 검색·큐레이션 (M5) */
+.field-search { flex: 1 1 14rem; }
+.field-search input[type="search"] {
+  font: inherit; min-height: 48px; padding: 0.5rem 0.75rem; width: 100%;
+  border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink);
+}
+.curated { margin-top: 1.25rem; }
+.curated h2 { font-size: 1.3rem; margin: 0 0 0.75rem; }
+.curated-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }

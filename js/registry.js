@@ -34,6 +34,25 @@ export function filterGames(games, { subject, grade, type } = {}) {
     match(subject, g.subjects) && match(grade, g.grades) && match(type, [g.type]));
 }
 
+export function searchGames(games, query) {
+  const q = String(query ?? '').trim().toLowerCase();
+  if (!q) return [...games];
+  return games.filter((g) => {
+    const haystack = [g.title, g.summary, g.type, ...(g.subjects ?? []), ...(g.grades ?? [])]
+      .join(' ').toLowerCase();
+    return haystack.includes(q);
+  });
+}
+
+// 처음 시작하기 좋은 게임: live 상태이면서 phase가 가장 이른 것부터 (기본값)
+export function curatedStarters(games, count = 3) {
+  return games
+    .filter((g) => g.status === 'live')
+    .map((g) => ({ ...g, live: true }))
+    .sort((a, b) => (a.phase ?? 99) - (b.phase ?? 99))
+    .slice(0, count);
+}
+
 export function collectOptions(games) {
   const pick = (fn) => [...new Set(games.flatMap(fn))];
   return {

@@ -15,7 +15,10 @@
   <header class="site-header">
     <div class="wrap header-row">
       <p class="mark"><span class="mark-num">10</span> 교육 게임 허브</p>
-      <button type="button" id="changelog-open" class="btn btn-ghost">업데이트 내역</button>
+      <span class="header-actions">
+        <button type="button" id="progress-reset" class="btn btn-ghost">진도 초기화</button>
+        <button type="button" id="changelog-open" class="btn btn-ghost">업데이트 내역</button>
+      </span>
     </div>
     <div class="wrap">
       <h1>공부하는 게임들,<br>한곳에 모아 두었어요.</h1>
@@ -25,6 +28,10 @@
 
   <main class="wrap">
     <form id="filter-form" class="filters" aria-label="게임 필터">
+      <div class="field field-search">
+        <label for="filter-search">게임 검색</label>
+        <input id="filter-search" name="search" type="search" placeholder="제목·설명·태그로 검색" autocomplete="off">
+      </div>
       <div class="field">
         <label for="filter-subject">과목</label>
         <select id="filter-subject" name="subject"></select>
@@ -39,6 +46,11 @@
       </div>
       <p id="result-count" class="result-count" aria-live="polite"></p>
     </form>
+
+    <section id="curated-section" class="curated" aria-labelledby="curated-title" hidden>
+      <h2 id="curated-title">처음 시작하기 좋은 게임</h2>
+      <ul id="curated-list" class="curated-list"></ul>
+    </section>
 
     <h2 id="games-heading" class="visually-hidden" tabindex="-1">게임 목록</h2>
     <p id="load-error" class="load-error" hidden>게임 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>

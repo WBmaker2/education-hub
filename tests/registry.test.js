@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateGames, filterGames } from '../js/registry.js';
+import { validateGames, filterGames, searchGames, curatedStarters } from '../js/registry.js';
 
 const games = [
   { id: 'math-arena', title: '수학 아레나 배틀', phase: 1, status: 'live',
@@ -44,4 +44,17 @@ test('유형 필터', () => {
 test('필터 없음이면 전체', () => {
   assert.equal(filterGames(games, {}).length, 2);
   assert.equal(filterGames(games, { subject: '전체' }).length, 2);
+});
+
+test('searchGames: 제목·설명·태그 검색', () => {
+  assert.deepEqual(searchGames(games, '아레나').map((g) => g.id), ['math-arena']);
+  assert.deepEqual(searchGames(games, '수학').map((g) => g.id), ['math-arena']);
+  assert.equal(searchGames(games, '').length, 2);
+  assert.equal(searchGames(games, '없는검색어').length, 0);
+});
+
+test('curatedStarters: 처음 시작하기 좋은 게임 골라내기', () => {
+  const starters = curatedStarters(games);
+  assert.ok(starters.length >= 1);
+  assert.ok(starters.every((g) => g.live));
 });

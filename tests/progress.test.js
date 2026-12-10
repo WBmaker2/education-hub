@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseProgressParam, mergeProgress, loadHubProgress, saveHubProgress } from '../js/progress.js';
+import { parseProgressParam, mergeProgress, loadHubProgress, saveHubProgress, mergeProgressWithMeta, sortByRecent, progressLabel, dashboardSummary } from '../js/hub-progress.js';
 
 test('parseProgressParam: 정상/오류', () => {
   assert.deepEqual(parseProgressParam('?progress=math-arena:100'), { id: 'math-arena', percent: 100 });
@@ -14,6 +14,41 @@ test('mergeProgress: 더 높은 진행률만 반영', () => {
   assert.deepEqual(mergeProgress(saved, { id: 'math-arena', percent: 20 }), saved);
   assert.deepEqual(mergeProgress(saved, { id: 'flashcards', percent: 100 }), { 'math-arena': 40, flashcards: 100 });
   assert.deepEqual(mergeProgress(saved, null), saved);
+});
+
+test('mergeProgressWithMeta: 날짜와 플레이 횟수 기록', () => {
+  const saved = { meta: { 'math-arena': { percent: 40, at: '2026-12-01', plays: 1 } } };
+  const out = mergeProgressWithMeta(saved, { id: 'math-arena', percent: 70 }, '2026-12-10');
+  assert.deepEqual(out.meta['math-arena'], { percent: 70, at: '2026-12-10', plays: 2 });
+  // 같은 진행률로 다시 보고해도 날짜와 횟수는 갱신, 진행률은 유지
+  const out2 = mergeProgressWithMeta(out, { id: 'math-arena', percent: 10 }, '2026-12-11');
+  assert.equal(out2.meta['math-arena'].at, '2026-12-11');
+  assert.equal(out2.meta['math-arena'].percent, 70);
+  assert.equal(out2.meta['math-arena'].plays, 3);
+});
+
+test('dashboardSummary: 시작/완료 집계', () => {
+  const saved = {
+    meta: {
+      a: { percent: 100, at: '2026-12-01', plays: 2 },
+      b: { percent: 40, at: '2026-12-02', plays: 1 },
+    },
+  };
+  assert.deepEqual(dashboardSummary(saved, 10), { started: 2, completed: 1, total: 10 });
+});
+
+test('sortByRecent: 최근 플레이한 게임을 앞으로', () => {
+  const games = [
+    { id: 'a' }, { id: 'b' }, { id: 'c' },
+  ];
+  const meta = { b: { percent: 50, at: '2026-12-09' }, a: { percent: 10, at: '2026-12-01' } };
+  assert.deepEqual(sortByRecent(games, meta).map((g) => g.id), ['b', 'a', 'c']);
+});
+
+test('progressLabel: 상태 문구', () => {
+  assert.equal(progressLabel(0), '');
+  assert.equal(progressLabel(40), '진행률 40%');
+  assert.equal(progressLabel(100), '완료했어요!');
 });
 
 test('load/save 왕복, 저장 실패 무시', () => {
