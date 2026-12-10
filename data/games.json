@@ -9,6 +9,6 @@
     { "id": "science-lab", "title": "가상 과학 실험실", "phase": 3, "status": "live", "url": "https://wbmaker2.github.io/science-lab/", "subjects": ["과학"], "grades": ["초등 5~6", "중등"], "type": "시뮬레이션", "summary": "브라우저에서 직접 돌려 보는 가상 과학 실험실" },
     { "id": "puzzle-maker", "title": "퍼즐 메이커 스튜디오", "phase": 4, "status": "live", "url": "https://wbmaker2.github.io/puzzle-maker/", "subjects": ["수학"], "grades": ["초등 5~6", "중등"], "type": "제작", "summary": "내가 만든 퍼즐이 풀 수 있는지 검증해 주는 제작 도구" },
     { "id": "coding-playground", "title": "코딩 미니게임 놀이터", "phase": 4, "status": "live", "url": "https://wbmaker2.github.io/coding-playground/", "subjects": ["정보", "수학"], "grades": ["초등 5~6", "중등"], "type": "코딩", "summary": "블록 명령으로 미션을 푸는 코딩 미니게임 모음" },
-    { "id": "history-3d-explorer", "title": "3D 역사·지리 탐험", "phase": 5, "status": "live", "url": "https://wbmaker2.github.io/history-3d-explorer/", "subjects": ["사회", "역사"], "grades": ["초등 5~6", "중등"], "type": "시뮬레이션", "summary": "3D 공간을 돌아다니며 역사·지리 이야기를 탐험하는 게임" },
+    { "id": "history-3d-explorer", "title": "3D 역사·지리 탐험", "phase": 5, "status": "live", "url": "https://wbmaker2.github.io/history-3d-explorer/", "subjects": ["사회", "역사"], "grades": ["초등 5~6", "중등"], "type": "시뮬레이션", "summary": "3D 공간을 돌아다니며 역사·지리 이야기를 탐험하는 게임" }
   ]
 }
