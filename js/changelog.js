@@ -12,5 +12,6 @@ export const CHANGELOG_HTML = `
     <li>G06 분기 스토리 어드벤처 연결 완료: https://wbmaker2.github.io/story-adventure/</li>
     <li>G07 가상 과학 실험실 연결 완료 (Phase 3 완료): https://wbmaker2.github.io/science-lab/</li>
     <li>G08 퍼즐 메이커 스튜디오 연결 완료: https://wbmaker2.github.io/puzzle-maker/</li>
+    <li>G09 코딩 놀이터 연결 완료 (Phase 4 완료): https://wbmaker2.github.io/coding-playground/</li>
   </ul>
 `;

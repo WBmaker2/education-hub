@@ -13,3 +13,4 @@
 - 공통 코드 백포트 예정: 스토리 플레이어 엔진(`js/story-engine.js`)을 G10 착수 시 shared로 승격
 - G07 가상 과학 실험실 연결 완료 (Phase 3 완료): https://wbmaker2.github.io/science-lab/
 - G08 퍼즐 메이커 스튜디오 연결 완료: https://wbmaker2.github.io/puzzle-maker/
+- G09 코딩 미니게임 놀이터 연결 완료 (Phase 4 완료): https://wbmaker2.github.io/coding-playground/
