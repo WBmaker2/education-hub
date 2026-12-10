@@ -9,6 +9,19 @@
   --gold: #b8860b;
   --focus: #005fcc;
   --radius: 14px;
+  --ok: #14632f;
+  --ok-bg: #e9f6ee;
+  --bad: #b80022;
+  --bad-bg: #fdf0f2;
+  --muted-bg: #f4f4f2;
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --text-sm: 0.9rem;
+  --text-base: 1rem;
+  --text-lg: 1.15rem;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -156,3 +169,17 @@ dialog::backdrop { background: rgba(17, 17, 17, 0.55); }
 /* 학습 경로 (P06) */
 .learning-path { margin: 0.5rem 0 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .learning-path .path-link { width: 100%; justify-content: flex-start; }
+
+/* 버튼·폼 상태 통일 (U2): hover/focus/active/disabled */
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  border: 2px solid var(--line, #111111);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink, #111111);
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--focus, #005fcc);
+  outline-offset: 2px;
+}
