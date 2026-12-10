@@ -1,4 +1,4 @@
-import { validateGames, filterGames, collectOptions, searchGames, curatedStarters } from './registry.js';
+import { validateGames, filterGames, collectOptions, searchGames, curatedStarters, learningPathForGrade, continueGame } from './registry.js?v=hub2';
 import { CHANGELOG_HTML } from './changelog.js';
 import { registerServiceWorker, initPwa } from './pwa.js';
 import { progressFromUrl, loadHubProgress, saveHubProgress, mergeProgressWithMeta, sortByRecent, progressLabel, clearHubProgress, dashboardSummary } from './hub-progress.js';
@@ -23,6 +23,16 @@ let hubProgress = {};
 function fillSelect(select, options) {
   select.replaceChildren(new Option('전체', '전체'));
   for (const o of options) select.add(new Option(o, o));
+}
+
+
+const FAV_KEY = 'education-hub:favorites';
+function loadFavorites() {
+  try { return new Set(JSON.parse(globalThis.localStorage?.getItem(FAV_KEY) ?? '[]')); }
+  catch { return new Set(); }
+}
+function saveFavorites(set) {
+  try { globalThis.localStorage?.setItem(FAV_KEY, JSON.stringify([...set])); } catch { /* 무시 */ }
 }
 
 function cardElement(game, index) {
@@ -78,6 +88,22 @@ function cardElement(game, index) {
     li.append(bar, label);
   }
 
+  const favBtn = document.createElement('button');
+  favBtn.type = 'button';
+  favBtn.className = 'btn btn-ghost fav-btn';
+  const favs = loadFavorites();
+  const isFav = favs.has(game.id);
+  favBtn.textContent = isFav ? '★ 즐겨찾기' : '☆ 즐겨찾기';
+  favBtn.setAttribute('aria-pressed', String(isFav));
+  favBtn.setAttribute('aria-label', `${game.title} 즐겨찾기 ${isFav ? '해제' : '추가'}`);
+  favBtn.addEventListener('click', () => {
+    const set = loadFavorites();
+    if (set.has(game.id)) set.delete(game.id); else set.add(game.id);
+    saveFavorites(set);
+    render();
+  });
+  li.append(favBtn);
+
   if (live) {
     const link = document.createElement('a');
     link.className = 'btn btn-start btn-pulse';
@@ -98,15 +124,20 @@ function render() {
   // 최근 플레이한 게임을 앞서 보여 준다 (필터 결과 안에서만 정렬)
   const ordered = sortByRecent(games, hubProgress.meta ?? {});
   const searched = searchGames(ordered, document.querySelector('#filter-search')?.value ?? '');
-  const filtered = filterGames(searched, {
+  let filtered = filterGames(searched, {
     subject: els.subject.value,
     grade: els.grade.value,
     type: els.type.value,
   });
+  if (document.querySelector('#fav-only')?.checked) {
+    const favs = loadFavorites();
+    filtered = filtered.filter((g) => favs.has(g.id));
+  }
   // 카드 인덱스는 전체 목록 기준 번호를 유지한다 (필터와 무관하게 01~10).
   els.list.replaceChildren(
     ...filtered.map((g) => cardElement(g, games.indexOf(g))),
   );
+  renderContinue();
   els.empty.hidden = filtered.length > 0;
   els.count.textContent = `게임 ${filtered.length}종`;
 }
@@ -146,7 +177,9 @@ async function init() {
 
     render();
     renderCurated();
+    renderLearningPath(els.grade.value === '전체' ? '초등 3~6' : els.grade.value);
     document.querySelector('#filter-search')?.addEventListener('input', render);
+    document.querySelector('#fav-only')?.addEventListener('change', render);
     const liveCount = games.filter((g) => g.status === 'live').length;
     const summary = dashboardSummary(hubProgress, games.length);
     els.footerStatus.textContent = summary.started > 0
@@ -160,6 +193,35 @@ async function init() {
 
 init();
 initPwa();
+
+function renderContinue() {
+  const section = document.querySelector('#continue-section');
+  if (!section) return;
+  const game = continueGame(games, hubProgress.meta ?? {});
+  section.hidden = !game;
+  if (!game) return;
+  const link = section.querySelector('a');
+  const pct = hubProgress.meta?.[game.id]?.percent ?? 0;
+  if (link) {
+    link.href = game.url;
+    link.textContent = `${game.title} 계속하기 (진행률 ${pct}%)`;
+  }
+}
+
+function renderLearningPath(grade) {
+  const list = document.querySelector('#learning-path-list');
+  if (!list) return;
+  const path = learningPathForGrade(games, grade);
+  list.replaceChildren(...path.map((g, i) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.className = 'btn btn-ghost path-link';
+    a.href = g.url;
+    a.textContent = `${i + 1}. ${g.title}`;
+    li.append(a);
+    return li;
+  }));
+}
 
 function renderCurated() {
   const section = document.querySelector('#curated-section');

@@ -53,6 +53,21 @@ export function curatedStarters(games, count = 3) {
     .slice(0, count);
 }
 
+export function learningPathForGrade(games, grade) {
+  return games
+    .filter((g) => g.status === 'live' && (g.grades ?? []).includes(grade))
+    .sort((a, b) => (a.phase ?? 99) - (b.phase ?? 99));
+}
+
+export function continueGame(games, meta) {
+  if (!meta || Object.keys(meta).length === 0) return null;
+  const sorted = Object.entries(meta)
+    .filter(([, m]) => m && m.percent > 0 && m.percent < 100)
+    .sort((a, b) => String(b[1].at ?? '').localeCompare(String(a[1].at ?? '')));
+  if (sorted.length === 0) return null;
+  return games.find((g) => g.id === sorted[0][0] && g.status === 'live') ?? null;
+}
+
 export function collectOptions(games) {
   const pick = (fn) => [...new Set(games.flatMap(fn))];
   return {

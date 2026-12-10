@@ -6,8 +6,8 @@ const games = [
   { id: 'math-arena', title: '수학 아레나 배틀', phase: 1, status: 'live',
     url: 'https://wbmaker2.github.io/math-arena/', subjects: ['수학'],
     grades: ['초등 3~6'], type: '퀴즈', summary: '제한 시간 안에 문제를 풀며 콤보를 쌓는 배틀 게임' },
-  { id: 'flashcards', title: '어휘·독해 플래시카드', phase: 1, status: 'planned',
-    url: null, subjects: ['국어', '영어'], grades: ['초등 3~6'], type: '퀴즈', summary: '준비 중' },
+  { id: 'flashcards', title: '어휘·독해 플래시카드', phase: 1, status: 'live',
+    url: 'https://wbmaker2.github.io/flashcards/', subjects: ['국어', '영어'], grades: ['초등 3~6'], type: '퀴즈', summary: '카드 뒤집기 게임' },
 ];
 
 test('정상 등록부는 검증 통과', () => {
@@ -57,4 +57,18 @@ test('curatedStarters: 처음 시작하기 좋은 게임 골라내기', () => {
   const starters = curatedStarters(games);
   assert.ok(starters.length >= 1);
   assert.ok(starters.every((g) => g.live));
+});
+
+test('learningPathForGrade: 학년별 추천 순서', async () => {
+  const { learningPathForGrade } = await import('../js/registry.js');
+  const path = learningPathForGrade(games, '초등 3~6');
+  assert.ok(path.length >= 1);
+  assert.ok(path.every((g) => g.grades.includes('초등 3~6')));
+});
+
+test('continueGame: 최근 플레이 게임 찾기', async () => {
+  const { continueGame } = await import('../js/registry.js');
+  const meta = { 'math-arena': { percent: 40, at: '2026-12-09' }, flashcards: { percent: 20, at: '2026-12-10' } };
+  assert.equal(continueGame(games, meta)?.id, 'flashcards');
+  assert.equal(continueGame(games, {}), null);
 });
