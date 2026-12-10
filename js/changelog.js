@@ -13,5 +13,6 @@ export const CHANGELOG_HTML = `
     <li>G07 가상 과학 실험실 연결 완료 (Phase 3 완료): https://wbmaker2.github.io/science-lab/</li>
     <li>G08 퍼즐 메이커 스튜디오 연결 완료: https://wbmaker2.github.io/puzzle-maker/</li>
     <li>G09 코딩 놀이터 연결 완료 (Phase 4 완료): https://wbmaker2.github.io/coding-playground/</li>
+    <li>G10 3D 역사·지리 탐험 연결 완료 (전 게임 연결 완료): https://wbmaker2.github.io/history-3d-explorer/</li>
   </ul>
 `;

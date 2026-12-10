@@ -10,7 +10,8 @@
 - G04 데이터 탐정 통계 놀이 연결 완료: https://wbmaker2.github.io/data-detective/
 - G05 리듬 수학 게임 연결 완료 (Phase 2 완료): https://wbmaker2.github.io/rhythm-math/
 - G06 분기 스토리 어드벤처 연결 완료: https://wbmaker2.github.io/story-adventure/
-- 공통 코드 백포트 예정: 스토리 플레이어 엔진(`js/story-engine.js`)을 G10 착수 시 shared로 승격
+- 공통 코드 백포트 완료: 스토리 플레이어 엔진(`js/story-engine.js`)을 shared v1.1로 승격해 G10·G06에 복제 (버전 표기: 각 레포 js/shared/VERSION.txt)
 - G07 가상 과학 실험실 연결 완료 (Phase 3 완료): https://wbmaker2.github.io/science-lab/
 - G08 퍼즐 메이커 스튜디오 연결 완료: https://wbmaker2.github.io/puzzle-maker/
 - G09 코딩 미니게임 놀이터 연결 완료 (Phase 4 완료): https://wbmaker2.github.io/coding-playground/
+- G10 3D 역사·지리 탐험 연결 완료 (Phase 5 완료, 전 게임 연결): https://wbmaker2.github.io/history-3d-explorer/
