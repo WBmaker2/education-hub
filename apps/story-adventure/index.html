@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>분기 스토리 어드벤처</title>
+  <meta name="description" content="선택에 따라 전개가 갈리는 분기 스토리 어드벤처">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e4002b">
+</head>
+<body>
+  <a class="skip-link" href="#main">스토리 화면으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="mark"><span class="mark-num">06</span> 분기 스토리 어드벤처</p>
+      <a class="btn btn-ghost" href="../../">허브로 돌아가기</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p id="storage-banner" class="storage-banner" hidden>
+      저장 공간을 사용할 수 없어 기록이 이 화면에서만 유지됩니다.
+    </p>
+    <p id="load-error" class="load-error" hidden>스토리를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>
+
+    <!-- 서재 화면 -->
+    <section id="screen-library" aria-labelledby="library-title">
+      <h1 id="library-title" tabindex="-1">어떤 이야기로 떠날까요?</h1>
+      <p class="lede">선택할 때마다 이야기가 달라져요. 읽은 길은 기록해 두니, 다른 선택지도 볼 수 있어요.</p>
+      <ul id="book-list" class="book-grid"></ul>
+      <p id="record-summary" class="record-summary" aria-live="polite"></p>
+    </section>
+
+    <!-- 읽기 화면 -->
+    <section id="screen-read" aria-labelledby="read-title" hidden>
+      <div class="read-head">
+        <h1 id="read-title" tabindex="-1"></h1>
+        <p id="read-progress" class="read-progress" aria-live="polite"></p>
+      </div>
+
+      <article class="story-book">
+        <p id="story-text" class="story-text"></p>
+        <div id="choice-list" class="choice-list" role="group" aria-label="다음 행동 선택"></div>
+        <div id="quiz-box" class="quiz-box" hidden>
+          <p id="quiz-prompt" class="quiz-prompt"></p>
+          <div id="quiz-choices" class="choice-list" role="group" aria-label="이해 질문 보기"></div>
+          <p id="quiz-feedback" class="feedback" aria-live="polite"></p>
+        </div>
+
+        <div id="ending-box" hidden>
+          <p class="ending-tag">결말: <strong id="ending-text"></strong></p>
+          <div class="button-row">
+            <button type="button" id="restart-button" class="btn btn-start btn-pulse">처음부터 다시 읽기</button>
+            <button type="button" id="other-endings-button" class="btn btn-ghost">다른 결말 찾기</button>
+            <button type="button" class="btn btn-ghost library-button">서재로</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="read-tools">
+        <h2>내가 간 길</h2>
+        <ol id="path-list" class="path-list"></ol>
+        <div class="button-row">
+          <button type="button" id="undo-button" class="btn btn-ghost">한 단계 돌아가기</button>
+          <button type="button" id="skip-button" class="btn btn-ghost">글자 빨리 보기 (켜기/끄기)</button>
+          <button type="button" id="font-size-button" class="btn btn-ghost">글자 크기 크게</button>
+          <button type="button" id="narrate-button" class="btn btn-ghost">소리로 듣기</button>
+          <button type="button" id="quiz-button" class="btn btn-ghost">이해 질문 풀기</button>
+          <button type="button" class="btn btn-ghost library-button">서재로</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="editor-title">
+      <h2 id="editor-title">내 이야기 만들기</h2>
+      <p class="lede">제목과 장면, 선택지를 적어 나만의 분기 이야기를 저장할 수 있어요.</p>
+      <form id="editor-form">
+        <div class="field"><label for="story-title-input">제목</label><input id="story-title-input" type="text" placeholder="예: 나의 모험"></div>
+        <div class="field"><label for="story-start-text">첫 장면</label><textarea id="story-start-text" rows="3" placeholder="이야기의 시작을 적어 보세요"></textarea></div>
+        <div class="field"><label for="story-choice-a">선택지 A</label><input id="story-choice-a" type="text" placeholder="예: 왼쪽 길로 가기"></div>
+        <div class="field"><label for="story-choice-b">선택지 B</label><input id="story-choice-b" type="text" placeholder="예: 오른쪽 길로 가기"></div>
+        <div class="field"><label for="story-ending-text">결말 문장</label><input id="story-ending-text" type="text" placeholder="예: 무사히 집에 도착했어요"></div>
+        <button type="submit" class="btn btn-start btn-pulse">내 이야기 저장하기</button>
+        <p id="editor-status" class="status-text" aria-live="polite"></p>
+      </form>
+      <ul id="custom-book-list" class="custom-book-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>분기 스토리 어드벤처 · 읽은 길과 끝난 이야기는 이 브라우저에만 저장됩니다.</p></div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

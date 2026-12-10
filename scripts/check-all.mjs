@@ -3,9 +3,13 @@
 import { readFile } from 'node:fs/promises';
 
 const data = JSON.parse(await readFile(new URL('../data/games.json', import.meta.url), 'utf8'));
+const BASE = 'https://wbmaker2.github.io/education-hub/';
 const urls = [
-  { label: '허브', url: 'https://wbmaker2.github.io/education-hub/' },
-  ...data.games.filter((g) => g.status === 'live').map((g) => ({ label: g.title, url: g.url })),
+  { label: '허브', url: BASE },
+  ...data.games.filter((g) => g.status === 'live').map((g) => ({
+    label: g.title,
+    url: g.url.startsWith('http') ? g.url : new URL(g.url, BASE).toString(),
+  })),
 ];
 
 let failed = 0;

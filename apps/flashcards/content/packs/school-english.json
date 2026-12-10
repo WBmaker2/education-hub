@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "english-band",
+  "title": "학교 생활 영어 24",
+  "subject": "영어",
+  "grades": [
+    "초등 5~6"
+  ],
+  "grade": "초등 5~6",
+  "unit": "학교 생활",
+  "cards": [
+    {
+      "id": "sb01",
+      "front": "pencil",
+      "back": "연필",
+      "hint": "쓰는 도구",
+      "example": "I write with a pencil."
+    },
+    {
+      "id": "sb02",
+      "front": "eraser",
+      "back": "지우개",
+      "hint": "실수를 지우는 것",
+      "example": "This eraser is pink."
+    },
+    {
+      "id": "sb03",
+      "front": "notebook",
+      "back": "공책",
+      "hint": "글을 쓰는 책",
+      "example": "Open your notebook."
+    },
+    {
+      "id": "sb04",
+      "front": "desk",
+      "back": "책상",
+      "hint": "공부하는 가구",
+      "example": "My desk is clean."
+    },
+    {
+      "id": "sb05",
+      "front": "chair",
+      "back": "의자",
+      "hint": "앉는 가구",
+      "example": "Sit on the chair."
+    },
+    {
+      "id": "sb06",
+      "front": "board",
+      "back": "칠판",
+      "hint": "선생님이 쓰는 판",
+      "example": "Look at the board."
+    },
+    {
+      "id": "sb07",
+      "front": "teacher",
+      "back": "선생님",
+      "hint": "가르치는 사람",
+      "example": "My teacher is kind."
+    },
+    {
+      "id": "sb08",
+      "front": "student",
+      "back": "학생",
+      "hint": "배우는 사람",
+      "example": "Every student is here."
+    },
+    {
+      "id": "sb09",
+      "front": "classroom",
+      "back": "교실",
+      "hint": "수업하는 방",
+      "example": "Our classroom is bright."
+    },
+    {
+      "id": "sb10",
+      "front": "library",
+      "back": "도서관",
+      "hint": "책을 빌리는 곳",
+      "example": "We go to the library."
+    },
+    {
+      "id": "sb11",
+      "front": "playground",
+      "back": "운동장",
+      "hint": "노는 넓은 마당",
+      "example": "Children play on the playground."
+    },
+    {
+      "id": "sb12",
+      "front": "lunch",
+      "back": "점심",
+      "hint": "낮에 먹는 끼니",
+      "example": "Lunch is ready."
+    },
+    {
+      "id": "sb13",
+      "front": "breakfast",
+      "back": "아침 식사",
+      "hint": "아침에 먹는 끼니",
+      "example": "Breakfast is important."
+    },
+    {
+      "id": "sb14",
+      "front": "dinner",
+      "back": "저녁 식사",
+      "hint": "저녁에 먹는 끼니",
+      "example": "We eat dinner together."
+    },
+    {
+      "id": "sb15",
+      "front": "homework",
+      "back": "숙제",
+      "hint": "집에서 하는 공부",
+      "example": "Finish your homework."
+    },
+    {
+      "id": "sb16",
+      "front": "question",
+      "back": "질문",
+      "hint": "묻는 말",
+      "example": "I have a question."
+    },
+    {
+      "id": "sb17",
+      "front": "answer",
+      "back": "답",
+      "hint": "질문에 대한 말",
+      "example": "The answer is ten."
+    },
+    {
+      "id": "sb18",
+      "front": "morning",
+      "back": "아침",
+      "hint": "해가 뜬 뒤 시간",
+      "example": "Good morning!"
+    },
+    {
+      "id": "sb19",
+      "front": "afternoon",
+      "back": "오후",
+      "hint": "점심 뒤 시간",
+      "example": "See you this afternoon."
+    },
+    {
+      "id": "sb20",
+      "front": "evening",
+      "back": "저녁",
+      "hint": "해가 지는 무렵",
+      "example": "Good evening."
+    },
+    {
+      "id": "sb21",
+      "front": "today",
+      "back": "오늘",
+      "hint": "지금 이 날",
+      "example": "Today is Monday."
+    },
+    {
+      "id": "sb22",
+      "front": "tomorrow",
+      "back": "내일",
+      "hint": "다음 날",
+      "example": "See you tomorrow."
+    },
+    {
+      "id": "sb23",
+      "front": "yesterday",
+      "back": "어제",
+      "hint": "지난 날",
+      "example": "Yesterday was fun."
+    },
+    {
+      "id": "sb24",
+      "front": "weather",
+      "back": "날씨",
+      "hint": "하늘 상태",
+      "example": "The weather is sunny."
+    }
+  ]
+}

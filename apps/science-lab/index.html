@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>가상 과학 실험실</title>
+  <meta name="description" content="포물선 운동, 진자, 빛의 굴절, 무작위 실험을 직접 돌려 보는 가상 실험실">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e4002b">
+</head>
+<body>
+  <a class="skip-link" href="#main">실험실 화면으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="mark"><span class="mark-num">07</span> 가상 과학 실험실</p>
+      <a class="btn btn-ghost" href="../../">허브로 돌아가기</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p id="storage-banner" class="storage-banner" hidden>
+      저장 공간을 사용할 수 없어 기록이 이 화면에서만 유지됩니다.
+    </p>
+
+    <section aria-labelledby="lab-title">
+      <h1 id="lab-title" tabindex="-1">실험을 골라 직접 돌려보세요</h1>
+      <p class="lede">슬라이더를 움직이면 그래프와 숫자가 바로 바뀝니다. 표로 보기에서 같은 내용을 표로도 확인할 수 있어요.</p>
+
+      <div class="tabs" role="tablist" aria-label="실험 선택">
+        <button type="button" role="tab" id="tab-cannon" aria-controls="panel-cannon" aria-selected="true" class="tab">포물선 운동</button>
+        <button type="button" role="tab" id="tab-pendulum" aria-controls="panel-pendulum" aria-selected="false" tabindex="-1" class="tab">진자 운동</button>
+        <button type="button" role="tab" id="tab-refraction" aria-controls="panel-refraction" aria-selected="false" tabindex="-1" class="tab">빛의 굴절</button>
+        <button type="button" role="tab" id="tab-wave" aria-controls="panel-wave" aria-selected="false" tabindex="-1" class="tab">파동</button>
+        <button type="button" role="tab" id="tab-montecarlo" aria-controls="panel-montecarlo" aria-selected="false" tabindex="-1" class="tab">무작위 실험(π)</button>
+      </div>
+
+      <!-- 포물선 -->
+      <div id="panel-cannon" role="tabpanel" aria-labelledby="tab-cannon" class="panel">
+        <p class="exp-desc">속도와 각도를 정해 발사해 보세요. 공식: 도달 거리 R = v²·sin(2θ) / g (g = 9.8 m/s²)</p>
+        <div class="controls">
+          <div class="field">
+            <label for="cannon-speed">발사 속도 <strong id="cannon-speed-val">20 m/s</strong></label>
+            <input type="range" id="cannon-speed" min="1" max="50" step="1" value="20">
+          </div>
+          <div class="field">
+            <label for="cannon-angle">발사각 <strong id="cannon-angle-val">45°</strong></label>
+            <input type="range" id="cannon-angle" min="0" max="90" step="1" value="45">
+          </div>
+        </div>
+        <canvas id="canvas-cannon" width="640" height="360" role="img" aria-label="포물선 운동 실험 캔버스"></canvas>
+        <p class="readout" id="cannon-readout" aria-live="polite"></p>
+        <p id="cannon-error" class="inline-error" role="alert" hidden></p>
+        <details class="data-details">
+          <summary>표로 보기</summary>
+          <table class="data-table"><thead><tr><th scope="col">시간 (초)</th><th scope="col">x (m)</th><th scope="col">y (m)</th></tr></thead><tbody id="cannon-table-body"></tbody></table>
+        </details>
+        <p class="btn-row"><button type="button" class="btn btn-start btn-pulse" id="cannon-launch">발사!</button></p>
+        <p class="btn-row"><button type="button" class="btn btn-ghost" id="copy-tables">표 복사하기</button><button type="button" class="btn btn-ghost" id="record-save">실험 기록 저장</button></p>
+        <p id="record-status" class="status-text" aria-live="polite"></p>
+      </div>
+
+      <!-- 진자 -->
+      <div id="panel-pendulum" role="tabpanel" aria-labelledby="tab-pendulum" class="panel" hidden>
+        <p class="exp-desc">줄의 길이를 바꾸면 진자 주기가 어떻게 달라지는지 보세요. 공식: 주기 T = 2π√(L/g). 질량은 주기에 영향을 주지 않습니다.</p>
+        <div class="controls">
+          <div class="field">
+            <label for="pendulum-length">줄 길이 <strong id="pendulum-length-val">1.0 m</strong></label>
+            <input type="range" id="pendulum-length" min="0.1" max="3" step="0.1" value="1">
+          </div>
+          <div class="field">
+            <label for="pendulum-mass">추의 질량 <strong id="pendulum-mass-val">1 kg</strong></label>
+            <input type="range" id="pendulum-mass" min="0.2" max="3" step="0.2" value="1">
+          </div>
+          <div class="field">
+            <label for="pendulum-angle">시작 각도 <strong id="pendulum-angle-val">35°</strong></label>
+            <input type="range" id="pendulum-angle" min="5" max="60" step="1" value="35">
+          </div>
+        </div>
+        <canvas id="canvas-pendulum" width="640" height="420" role="img" aria-label="진자 운동 실험 캔버스"></canvas>
+        <p class="readout" id="pendulum-readout" aria-live="polite"></p>
+        <p class="field"><label for="hypothesis-input">실험 전 예상</label><input id="hypothesis-input" type="text" placeholder="예: 질량이 커지면 주기가 길어질 것이다"></p>
+        <details class="data-details">
+          <summary>표로 보기</summary>
+          <table class="data-table"><thead><tr><th scope="col">줄 길이 (m)</th><th scope="col">주기 (초)</th><th scope="col">1초당 왕복 횟수</th></tr></thead><tbody id="pendulum-table-body"></tbody></table>
+        </details>
+      </div>
+
+      <!-- 굴절 -->
+      <div id="panel-refraction" role="tabpanel" aria-labelledby="tab-refraction" class="panel" hidden>
+        <p class="exp-desc">빛이 매질을 바꿀 때 꺾이는 각도를 보세요. 공식: 스넬 법칙 n₁·sinθ₁ = n₂·sinθ₂. 전반사가 일어나면 빛은 반사됩니다.</p>
+        <div class="controls">
+          <div class="field">
+            <label for="refr-incident">입사각 <strong id="refr-incident-val">40°</strong></label>
+            <input type="range" id="refr-incident" min="0" max="85" step="1" value="40">
+          </div>
+          <div class="field">
+            <label for="refr-n1">첫 매질 굴절률 n₁ <strong id="refr-n1-val">1.33</strong></label>
+            <input type="range" id="refr-n1" min="1" max="2" step="0.01" value="1.33">
+          </div>
+          <div class="field">
+            <label for="refr-n2">다음 매질 굴절률 n₂ <strong id="refr-n2-val">1.00</strong></label>
+            <input type="range" id="refr-n2" min="1" max="2" step="0.01" value="1">
+          </div>
+        </div>
+        <canvas id="canvas-refraction" width="640" height="360" role="img" aria-label="빛의 굴절 실험 캔버스"></canvas>
+        <p class="readout" id="refr-readout" aria-live="polite"></p>
+        <details class="data-details">
+          <summary>표로 보기</summary>
+          <table class="data-table"><thead><tr><th scope="col">입사각 (°)</th><th scope="col">굴절각 (°)</th><th scope="col">결과</th></tr></thead><tbody id="refr-table-body"></tbody></table>
+        </details>
+      </div>
+
+      <!-- 파동 -->
+      <div id="panel-wave" role="tabpanel" aria-labelledby="tab-wave" class="panel" hidden>
+        <p class="exp-desc">진동수와 파장을 바꾸면 파동의 속도가 어떻게 달라지는지 보세요. 공식: 속도 v = 진동수 f × 파장 λ</p>
+        <div class="controls">
+          <div class="field">
+            <label for="wave-freq">진동수 <strong id="wave-freq-val">2 Hz</strong></label>
+            <input type="range" id="wave-freq" min="0.5" max="5" step="0.5" value="2">
+          </div>
+          <div class="field">
+            <label for="wave-lambda">파장 <strong id="wave-lambda-val">0.5 m</strong></label>
+            <input type="range" id="wave-lambda" min="0.2" max="2" step="0.1" value="0.5">
+          </div>
+        </div>
+        <canvas id="canvas-wave" width="640" height="280" role="img" aria-label="파동 실험 캔버스"></canvas>
+        <p class="readout" id="wave-readout" aria-live="polite"></p>
+        <details class="data-details">
+          <summary>표로 보기</summary>
+          <table class="data-table"><thead><tr><th scope="col">진동수 (Hz)</th><th scope="col">파장 (m)</th><th scope="col">속도 (m/s)</th></tr></thead><tbody id="wave-table-body"></tbody></table>
+        </details>
+      </div>
+
+      <!-- 몬테카를로 -->
+      <div id="panel-montecarlo" role="tabpanel" aria-labelledby="tab-montecarlo" class="panel" hidden>
+        <p class="exp-desc">정사각형에 무작위 점을 찍어 원 안에 든 비율로 π를 추정해 보세요. 표본이 많을수록 추정이 정확해집니다.</p>
+        <div class="controls">
+          <div class="field">
+            <label for="mc-count">표본 개수 <strong id="mc-count-val">1000</strong></label>
+            <input type="range" id="mc-count" min="100" max="5000" step="100" value="1000">
+          </div>
+        </div>
+        <canvas id="canvas-montecarlo" width="420" height="420" role="img" aria-label="몬테카를로 실험 캔버스"></canvas>
+        <p class="readout" id="mc-readout" aria-live="polite"></p>
+        <p class="btn-row">
+          <button type="button" class="btn btn-start btn-pulse" id="mc-run">실험 실행</button>
+          <button type="button" class="btn btn-ghost" id="mc-reset">초기화</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>가상 과학 실험실 · 공식은 단위 테스트로 검증했습니다 (g = 9.8 m/s²).</p></div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

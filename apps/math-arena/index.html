@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>수학 아레나 배틀</title>
+  <meta name="description" content="제한 시간 안에 문제를 풀며 콤보를 쌓는 수학 배틀 게임">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e4002b">
+</head>
+<body>
+  <a class="skip-link" href="#main">게임 화면으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="mark"><span class="mark-num">01</span> 수학 아레나 배틀</p>
+      <a class="btn btn-ghost" href="../../">허브로 돌아가기</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p id="storage-banner" class="storage-banner" hidden>
+      저장 공간을 사용할 수 없어 기록이 이 화면에서만 유지됩니다.
+    </p>
+
+    <!-- 설정 화면 -->
+    <section id="screen-setup" aria-labelledby="setup-title">
+      <h1 id="setup-title" tabindex="-1">준비됐나요?</h1>
+      <p class="lede">모드와 난이도를 고르고 시작해 보세요. 한 판은 10문제입니다.</p>
+
+      <form id="setup-form">
+        <fieldset>
+          <legend>모드 선택</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="mode" value="battle" checked>
+              <span><strong>배틀</strong><small>60초 타이머, 시간 보너스</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="practice">
+              <span><strong>연습</strong><small>타이머 없음, 천천히 풀기</small></span>
+            </label>
+            <label class="choice" id="wrong-choice-wrap">
+              <input type="radio" name="mode" value="wrong" id="wrong-mode">
+              <span><strong>오답 다시 풀기</strong><small id="wrong-mode-note">틀린 문제가 없습니다</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="daily" id="daily-mode">
+              <span><strong>오늘의 도전</strong><small>날짜마다 같은 문제 세트</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="pack" id="pack-mode">
+              <span><strong>약수·배수 팩</strong><small>초등 5~6 단원 문제 10개</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>난이도 선택</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="level" value="1" checked>
+              <span><strong>1단계</strong><small>20 이내 · 구구단</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="level" value="2">
+              <span><strong>2단계</strong><small>세 자리 수 · 나눗셈</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="level" value="3">
+              <span><strong>3단계</strong><small>두 자리×두 자리 도전</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-start btn-pulse btn-big">게임 시작</button>
+      </form>
+
+      <p id="record-summary" class="record-summary" aria-live="polite"></p>
+    </section>
+
+    <!-- 플레이 화면 -->
+    <section id="screen-play" aria-labelledby="play-title" hidden>
+      <h1 id="play-title" class="visually-hidden" tabindex="-1">문제 풀이 중</h1>
+
+      <div class="hud" role="group" aria-label="점수와 진행 상황">
+        <p class="hud-item">점수 <strong id="hud-score">0</strong></p>
+        <p class="hud-item">콤보 <strong id="hud-combo">0</strong></p>
+        <p class="hud-item">문제 <strong id="hud-count">1 / 10</strong></p>
+        <p class="hud-item" id="hud-timer-wrap" hidden>
+          남은 시간 <strong id="hud-timer" role="timer" aria-label="남은 시간">60초</strong>
+        </p>
+      </div>
+      <div class="timer-track" id="timer-track" hidden>
+        <div class="timer-bar" id="timer-bar"></div>
+      </div>
+
+      <p class="question" id="question-text">7 + 5 = ?</p>
+
+      <form id="answer-form" class="answer-form">
+        <label for="answer-input">정답 입력</label>
+        <div class="answer-row">
+          <input id="answer-input" name="answer" type="number" inputmode="numeric"
+                 autocomplete="off" aria-describedby="answer-help">
+          <button type="submit" class="btn btn-start">제출하기</button>
+        </div>
+        <p id="answer-help" class="help">숫자만 입력하고 Enter를 누르세요. 아래 보기 버튼(키보드 1~4)으로 골라도 됩니다.</p>
+      </form>
+
+      <div class="choices" role="group" aria-label="보기 선택" id="choices"></div>
+
+      <div class="keypad" id="keypad" role="group" aria-label="숫자 키패드"></div>
+
+      <p id="feedback" class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <p id="hint-text" class="hint" hidden></p>
+      <button type="button" id="hint-button" class="btn btn-ghost">힌트 보기</button>
+    </section>
+
+    <!-- 결과 화면 -->
+    <section id="screen-result" aria-labelledby="result-title" hidden>
+      <h1 id="result-title" tabindex="-1">수고했어요!</h1>
+      <dl class="result-stats">
+        <div><dt>최종 점수</dt><dd id="result-score">0</dd></div>
+        <div><dt>맞힌 문제</dt><dd id="result-correct">0 / 10</dd></div>
+        <div><dt>최고 콤보</dt><dd id="result-combo">0</dd></div>
+        <div><dt>내 최고 기록</dt><dd id="result-best">0</dd></div>
+      </dl>
+      <div class="result-actions">
+        <button type="button" id="again-button" class="btn btn-start btn-pulse btn-big">다시 하기</button>
+        <button type="button" id="home-button" class="btn btn-ghost btn-big">처음으로</button>
+      </div>
+    </section>
+
+    <!-- 게임 종료 오버레이 (시간 만료·10문제 완료 시 명확히 표시) -->
+    <div id="finish-overlay" class="finish-overlay" hidden>
+      <div class="finish-backdrop" aria-hidden="true"></div>
+      <section class="finish-card" role="dialog" aria-modal="true" aria-labelledby="finish-title" aria-describedby="finish-desc">
+        <p class="finish-eyebrow">게임 종료</p>
+        <h2 id="finish-title" tabindex="-1">시간이 끝났어요!</h2>
+        <p id="finish-desc" class="finish-desc">제한 시간이 모두 지나 게임이 종료됐습니다.</p>
+
+        <dl class="finish-stats" aria-label="최종 결과">
+          <div><dt>최종 점수</dt><dd id="finish-score">0점</dd></div>
+          <div><dt>맞힌 문제</dt><dd id="finish-correct">0 / 10</dd></div>
+          <div><dt>최고 콤보</dt><dd id="finish-combo">0콤보</dd></div>
+          <div><dt>내 최고 기록</dt><dd id="finish-best">0점</dd></div>
+        </dl>
+
+        <div class="finish-actions">
+          <button type="button" id="finish-again" class="btn btn-start btn-pulse btn-big">같은 게임 다시 하기</button>
+          <a id="finish-next" class="btn btn-ghost btn-big" href="../rhythm-math/">다음 게임: 리듬 수학</a>
+          <button type="button" id="finish-home" class="btn btn-ghost btn-big">처음으로 가기</button>
+          <a id="finish-hub" class="btn btn-ghost btn-big" href="../../">허브로 돌아가기</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>수학 아레나 배틀 · 기록은 이 브라우저에만 저장됩니다.</p></div>
+  </footer>
+
+  <script type="module" src="js/app.js?v=finish1"></script>
+</body>
+</html>

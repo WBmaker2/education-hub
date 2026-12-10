@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>교과서 워크시트 스튜디오</title>
+  <meta name="description" content="문항 팩이나 직접 입력한 문항으로 인쇄용 워크시트와 정답지를 만드는 도구">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e4002b">
+</head>
+<body>
+  <a class="skip-link no-print" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header no-print">
+    <div class="wrap header-row">
+      <p class="mark"><span class="mark-num">03</span> 교과서 워크시트 스튜디오</p>
+      <a class="btn btn-ghost" href="../../">허브로 돌아가기</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p id="storage-banner" class="storage-banner no-print" hidden>
+      저장 공간을 사용할 수 없어 검수 체크 기록이 이 화면에서만 유지됩니다.
+    </p>
+
+    <section id="builder" class="no-print" aria-labelledby="builder-title">
+      <h1 id="builder-title" tabindex="-1">워크시트 만들기</h1>
+      <p class="lede">내장 팩을 고르거나, 문항을 줄 단위로 붙여 넣으면 바로 인쇄용 워크시트가 됩니다.</p>
+
+      <form id="build-form">
+        <fieldset>
+          <legend>자료 선택</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="source" value="pack" checked>
+              <span><strong>내장 팩</strong><small>검수된 문항 팩 사용</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="source" value="import">
+              <span><strong>직접 입력</strong><small>긴 텍스트에서 문항 변환</small></span>
+            </label>
+          </div>
+
+          <div class="field" id="pack-field">
+            <label for="pack-select">팩 선택</label>
+            <select id="pack-select" name="pack" disabled></select>
+          </div>
+
+          <div id="import-panel" hidden>
+            <div class="field">
+              <label for="import-text">문항 텍스트 (한 줄에 한 문항)</label>
+              <textarea id="import-text" name="importText" rows="7"
+                placeholder="형식: 문제 | 정답 | 해설&#10;예) 3245 + 1234 = ? | 4479 | 천의 자리까지 받아올림 확인"></textarea>
+              <p class="help">구분자는 반각 파이프(|)입니다. 해설은 생략할 수 있습니다.</p>
+            </div>
+            <p id="import-status" class="import-status" aria-live="polite"></p>
+            <ul id="import-errors" class="import-errors"></ul>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>워크시트 설정</legend>
+          <div class="field">
+            <label for="title-input">제목</label>
+            <input id="title-input" name="title" type="text" size="32" placeholder="예) 큰 수의 덧셈과 뺄셈 연습">
+          </div>
+          <div class="field">
+            <label for="type-select">문항 유형</label>
+            <select id="type-select" name="type">
+              <option value="short">단답형 (빈칸에 쓰기)</option>
+              <option value="choice">4지선다</option>
+              <option value="mixed" selected>섞어서 (단답 + 4지선다)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sort-select">문항 정렬</label>
+            <select id="sort-select" name="sortMode">
+              <option value="original" selected>원래 순서</option>
+              <option value="easy-first">쉬운 것부터 (짧은 문제 먼저)</option>
+              <option value="hard-first">어려운 것부터</option>
+            </select>
+          </div>
+          <p id="page-estimate" class="help" aria-live="polite"></p>
+          <div class="check-row">
+            <label class="check"><input type="checkbox" name="shuffleOrder"> 문항 순서 섞기</label>
+            <label class="check"><input type="checkbox" name="showName" checked> 이름·날짜 칸 표시</label>
+            <label class="check"><input type="checkbox" name="showAnswers" checked> 정답지 포함 (마지막 페이지)</label>
+            <label class="check"><input type="checkbox" name="wrongOnly"> 오답 문항만 다시 출력하기</label>
+          </div>
+          <div class="field">
+            <label for="pack-json-input">팩 JSON 가져오기/내보내기</label>
+            <textarea id="pack-json-input" rows="4" placeholder='{"schemaVersion":1, "id":"my-pack", ...}'></textarea>
+            <p class="help">가져온 팩은 위 목록에 추가됩니다. 내보내기는 현재 선택한 팩을 이 칸에 채웁니다.</p>
+          </div>
+          <div class="button-row pack-io">
+            <button type="button" class="btn btn-ghost" id="pack-import">JSON 가져오기</button>
+            <button type="button" class="btn btn-ghost" id="pack-export">JSON 내보내기</button>
+            <button type="button" class="btn btn-ghost" id="pack-delete">선택한 팩 삭제</button>
+          </div>
+          <p id="pack-io-status" class="status-text" aria-live="polite"></p>
+        </fieldset>
+
+        <div class="button-row">
+          <button type="submit" class="btn btn-start btn-pulse btn-big" id="build-button">워크시트 만들기</button>
+          <button type="button" class="btn btn-ghost btn-big" id="print-button" disabled>인쇄하기</button>
+        </div>
+      </form>
+
+      <details class="checklist" id="checklist">
+        <summary>인쇄 전 교사 검수 체크리스트</summary>
+        <p class="help">인쇄 전에 하나씩 확인하세요. 체크 상태는 이 브라우저에 저장됩니다.
+          전체 기준 문서: <a href="docs/TEACHER_CHECKLIST.md">TEACHER_CHECKLIST.md</a></p>
+        <form id="checklist-form">
+          <label class="check"><input type="checkbox" name="answers"> 모든 문항의 정답을 직접 다시 풀어 확인했다.</label>
+          <label class="check"><input type="checkbox" name="uniqueChoice"> 4지선다에 정답이 정확히 하나만 있고 보기 중복이 없다.</label>
+          <label class="check"><input type="checkbox" name="level"> 단원·학년 수준과 난이도가 맞는다.</label>
+          <label class="check"><input type="checkbox" name="spelling"> 오탈자와 띄어쓰기를 확인했다.</label>
+          <label class="check"><input type="checkbox" name="source"> 가져온 문제·자료의 출처를 확인했다.</label>
+          <label class="check"><input type="checkbox" name="printPreview"> 인쇄 미리보기에서 문항이 잘리지 않는지 확인했다.</label>
+        </form>
+      </details>
+    </section>
+
+    <section id="preview-section" aria-labelledby="preview-title">
+      <h2 id="preview-title" class="visually-hidden" tabindex="-1">워크시트 미리보기</h2>
+      <p id="empty-preview" class="empty-preview no-print">왼쪽 설정에서 "워크시트 만들기"를 누르면 이곳에 인쇄용 미리보기가 나타납니다.</p>
+
+      <article id="worksheet-paper" class="paper" hidden>
+        <header class="paper-head">
+          <h2 id="ws-title"></h2>
+          <p id="ws-name-line" class="name-line"><span>이름: </span><span>날짜: </span></p>
+          <p id="ws-guide" class="ws-guide"></p>
+        </header>
+        <ol id="ws-questions" class="ws-questions"></ol>
+      </article>
+
+      <article id="answer-paper" class="paper answer-key" hidden>
+        <header class="paper-head">
+          <h2 id="answer-title">정답 및 해설</h2>
+        </header>
+        <table class="answer-table">
+          <thead><tr><th scope="col">번호</th><th scope="col">정답</th><th scope="col">해설</th></tr></thead>
+          <tbody id="answer-body"></tbody>
+        </table>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="wrap"><p>교과서 워크시트 스튜디오 · 인쇄 전에 정답과 출처를 검수하세요.</p></div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

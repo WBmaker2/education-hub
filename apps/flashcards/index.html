@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>어휘·독해 플래시카드</title>
+  <meta name="description" content="카드 뒤집기 학습, 짝 맞추기, 뜻 맞히기 퀴즈로 어휘를 익히는 게임">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e4002b">
+</head>
+<body>
+  <a class="skip-link" href="#main">게임 화면으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="mark"><span class="mark-num">02</span> 어휘·독해 플래시카드</p>
+      <a class="btn btn-ghost" href="../../">허브로 돌아가기</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p id="storage-banner" class="storage-banner" hidden>
+      저장 공간을 사용할 수 없어 기록이 이 화면에서만 유지됩니다.
+    </p>
+    <p id="load-error" class="load-error" hidden>카드 팩을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
+
+    <!-- 설정 화면 -->
+    <section id="screen-setup" aria-labelledby="setup-title">
+      <h1 id="setup-title" tabindex="-1">덱을 고르세요</h1>
+      <p class="lede">세 가지 방법으로 공부할 수 있어요. 카드 뒤집기, 짝 맞추기, 뜻 맞히기 퀴즈.</p>
+
+      <form id="setup-form">
+        <div class="field">
+          <label for="deck-select">덱 선택</label>
+          <select id="deck-select" name="deck" disabled></select>
+        </div>
+
+        <fieldset>
+          <legend>놀이 방법</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="mode" value="learn" checked>
+              <span><strong>카드 학습</strong><small>뒤집어 뜻을 보고 아는 카드 표시</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="match">
+              <span><strong>짝 맞추기</strong><small>단어와 뜻의 짝 찾기</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="quiz">
+              <span><strong>뜻 맞히기</strong><small>4개 보기에서 알맞은 뜻 고르기</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="check"><input type="checkbox" id="known-only" name="knownOnly"> 아는 카드만 보기</label>
+          <label for="deck-goal">덱 목표 (아는 카드 장수)</label>
+          <input id="deck-goal" name="deckGoal" type="number" min="0" max="100" step="1" placeholder="예: 12">
+          <p id="deck-goal-status" class="help" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn btn-start btn-pulse btn-big" id="start-button" disabled>시작하기</button>
+      </form>
+
+      <p id="record-summary" class="record-summary" aria-live="polite"></p>
+    </section>
+
+    <!-- 학습 화면 -->
+    <section id="screen-learn" aria-labelledby="learn-title" hidden>
+      <h1 id="learn-title" tabindex="-1">카드 학습</h1>
+      <p class="hud" id="learn-progress" aria-live="polite">1 / 24</p>
+
+      <button type="button" id="flash-card" class="flash-card" aria-pressed="false"
+              aria-label="카드를 뒤집어 뜻 보기">
+        <span class="flash-inner" id="flash-inner">
+          <span class="flash-face flash-front">
+            <span id="card-front" class="card-text"></span>
+            <span class="card-guide">카드를 눌러 뜻 보기</span>
+          </span>
+          <span class="flash-face flash-back">
+            <span id="card-emoji" class="card-emoji" aria-hidden="true"></span>
+            <span id="card-back" class="card-text"></span>
+            <span id="card-example" class="card-example"></span>
+            <span class="card-guide">카드를 눌러 단어로 돌아가기</span>
+          </span>
+        </span>
+      </button>
+
+      <p id="learn-hint" class="hint" hidden></p>
+      <p id="learn-feedback" class="feedback" aria-live="polite" aria-atomic="true"></p>
+
+      <div class="button-row">
+        <button type="button" id="prev-button" class="btn btn-ghost">이전 카드</button>
+        <button type="button" id="hint-button" class="btn btn-ghost">힌트 보기</button>
+        <button type="button" id="speak-button" class="btn btn-ghost">소리로 듣기</button>
+        <button type="button" id="next-button" class="btn btn-ghost">다음 카드</button>
+      </div>
+      <div class="button-row">
+        <button type="button" id="know-button" class="btn btn-start">알았어요</button>
+        <button type="button" id="dont-know-button" class="btn btn-ghost">몰라요</button>
+      </div>
+
+      <div id="learn-done" hidden>
+        <p class="done-text" id="learn-done-text"></p>
+        <div class="button-row">
+          <button type="button" id="retry-unknown-button" class="btn btn-start btn-pulse">모르는 카드만 다시 보기</button>
+          <button type="button" class="btn btn-ghost home-button">처음으로</button>
+        </div>
+      </div>
+      <p><button type="button" class="btn btn-ghost home-button">처음으로</button></p>
+    </section>
+
+    <!-- 매칭 화면 -->
+    <section id="screen-match" aria-labelledby="match-title" hidden>
+      <h1 id="match-title" tabindex="-1">짝 맞추기</h1>
+      <p class="hud">맞춘 짝 <strong id="match-found">0 / 6</strong> · 시도 <strong id="match-tries">0</strong> · 점수 <strong id="match-score">0</strong></p>
+      <p id="match-feedback" class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <div id="match-grid" class="match-grid" role="group" aria-label="짝 맞추기 타일"></div>
+      <div id="match-done" hidden>
+        <p class="done-text" id="match-done-text"></p>
+        <div class="button-row">
+          <button type="button" id="match-again" class="btn btn-start btn-pulse">다시 하기</button>
+          <button type="button" class="btn btn-ghost home-button">처음으로</button>
+        </div>
+      </div>
+      <p><button type="button" class="btn btn-ghost home-button">처음으로</button></p>
+    </section>
+
+    <!-- 퀴즈 화면 -->
+    <section id="screen-quiz" aria-labelledby="quiz-title" hidden>
+      <h1 id="quiz-title" tabindex="-1">뜻 맞히기</h1>
+      <p class="hud">점수 <strong id="quiz-score">0</strong> · 콤보 <strong id="quiz-combo">0</strong> · 문제 <strong id="quiz-count">1 / 10</strong></p>
+      <p class="question" id="quiz-prompt"></p>
+      <p id="quiz-hint" class="hint" hidden></p>
+      <div class="choices" id="quiz-choices" role="group" aria-label="뜻 보기"></div>
+      <p id="quiz-feedback" class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" id="quiz-hint-button" class="btn btn-ghost">힌트 보기</button>
+      <div id="quiz-done" hidden>
+        <p class="done-text" id="quiz-done-text"></p>
+        <div class="button-row">
+          <button type="button" id="quiz-again" class="btn btn-start btn-pulse">다시 하기</button>
+          <button type="button" class="btn btn-ghost home-button">처음으로</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>어휘·독해 플래시카드 · 학습 기록은 이 브라우저에만 저장됩니다.</p></div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

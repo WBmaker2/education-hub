@@ -2,12 +2,14 @@
 import { readFile } from 'node:fs/promises';
 
 const data = JSON.parse(await readFile(new URL('../data/games.json', import.meta.url), 'utf8'));
+const BASE = 'https://wbmaker2.github.io/education-hub/';
 const live = data.games.filter((g) => g.status === 'live');
 
 let failed = 0;
 for (const game of live) {
   try {
-    const res = await fetch(game.url, { redirect: 'follow' });
+    const url = game.url.startsWith('http') ? game.url : new URL(game.url, BASE).toString();
+    const res = await fetch(url, { redirect: 'follow' });
     console.log(`${res.ok ? 'OK  ' : 'FAIL'} ${res.status} ${game.url}`);
     if (!res.ok) failed += 1;
   } catch (err) {

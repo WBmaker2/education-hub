@@ -1,5 +1,5 @@
 // education-hub 서비스 워커 — 게임 자산을 캐시해 오프라인에서도 연다.
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const CACHE_NAME = 'education-hub-' + CACHE_VERSION;
 const ASSETS = [
   './',

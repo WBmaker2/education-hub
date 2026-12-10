@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "missions-basic",
+  "title": "데이터 탐정 미션",
+  "missions": [
+    {
+      "id": "fruit-vote",
+      "title": "과일 투표 사건",
+      "story": "학급에서 좋아하는 과일을 투표했어요. 그런데 투표용지가 반이나 없어졌대요! 그래프로 단서를 찾아보세요.",
+      "focusLabel": "딸기",
+      "countPrompt": "딸기는 모두 몇 표를 받았나요?",
+      "data": [
+        {
+          "label": "사과",
+          "value": 12
+        },
+        {
+          "label": "딸기",
+          "value": 15
+        },
+        {
+          "label": "바나나",
+          "value": 8
+        },
+        {
+          "label": "포도",
+          "value": 6
+        },
+        {
+          "label": "오렌지",
+          "value": 9
+        }
+      ]
+    },
+    {
+      "id": "weather-week",
+      "title": "일주일 날씨 일기",
+      "story": "기상 관측소에서 일주일 동안 매일 최고 기온을 재었어요. 가장 더웠던 날과 평균 기온을 추리해 보세요.",
+      "focusLabel": "금요일",
+      "countPrompt": "금요일의 최고 기온은 몇 도인가요?",
+      "data": [
+        {
+          "label": "월요일",
+          "value": 16
+        },
+        {
+          "label": "화요일",
+          "value": 20
+        },
+        {
+          "label": "수요일",
+          "value": 18
+        },
+        {
+          "label": "목요일",
+          "value": 22
+        },
+        {
+          "label": "금요일",
+          "value": 24
+        },
+        {
+          "label": "토요일",
+          "value": 23
+        },
+        {
+          "label": "일요일",
+          "value": 17
+        }
+      ]
+    },
+    {
+      "id": "library-books",
+      "title": "도서관 대출 장부",
+      "story": "도서관 사서 선생님은 이번 주 어떤 책이 가장 많이 빌려갔는지 궁금해요. 장부를 그래프로 바꿔 확인해 보세요.",
+      "focusLabel": "만화책",
+      "countPrompt": "만화책은 모두 몇 권 빌려갔나요?",
+      "data": [
+        {
+          "label": "동화책",
+          "value": 12
+        },
+        {
+          "label": "과학책",
+          "value": 18
+        },
+        {
+          "label": "역사책",
+          "value": 9
+        },
+        {
+          "label": "위인전",
+          "value": 11
+        },
+        {
+          "label": "만화책",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "id": "compare-two",
+      "title": "두 반 대결",
+      "story": "우리 반과 옆 반이 도서관 대출을 몇 권 했는지 비교해 보세요. 어느 반이 더 많이 빌렸을까요?",
+      "focusLabel": "우리 반",
+      "countPrompt": "우리 반은 모두 몇 권을 빌렸나요?",
+      "data": [
+        {
+          "label": "우리 반",
+          "value": 24
+        },
+        {
+          "label": "옆 반",
+          "value": 16
+        },
+        {
+          "label": "다른 반",
+          "value": 20
+        },
+        {
+          "label": "선생님",
+          "value": 8
+        }
+      ],
+      "compare": {
+        "otherLabel": "옆 반"
+      }
+    }
+  ]
+}

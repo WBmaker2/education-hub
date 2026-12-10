@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>리듬 수학 게임</title>
+  <meta name="description" content="박자에 맞춰 계산하고 타이밍 점수를 쌓는 리듬 수학 게임">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e4002b">
+</head>
+<body>
+  <a class="skip-link" href="#main">게임 화면으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="mark"><span class="mark-num">05</span> 리듬 수학 게임</p>
+      <a class="btn btn-ghost" href="../../">허브로 돌아가기</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p id="storage-banner" class="storage-banner" hidden>
+      저장 공간을 사용할 수 없어 기록이 이 화면에서만 유지됩니다.
+    </p>
+    <p id="audio-error" class="audio-error" hidden>이 브라우저에서는 소리를 쓸 수 없어 게임을 시작할 수 없습니다.</p>
+
+    <!-- 설정 화면 -->
+    <section id="screen-setup" aria-labelledby="setup-title">
+      <h1 id="setup-title" tabindex="-1">박자에 맞춰 풀어요</h1>
+      <p class="lede">박자 위에 딱 맞게 답하면 타이밍 보너스가 붙어요. 먼저 기기 소리 지연을 재 두면 더 정확합니다.</p>
+
+      <form id="setup-form">
+        <div class="field">
+          <p class="help">문제가 진행될수록 박자가 조금씩 빨라집니다 (패턴 모드).</p>
+          <label for="bpm-select">속도 (BPM)</label>
+          <select id="sound-mode" name="soundMode" aria-label="소리 모드">
+            <option value="sound" selected>소리 켜기</option>
+            <option value="silent">무음 (화면 박자만)</option>
+          </select>
+          <select id="bpm-select" name="bpm">
+            <option value="90">느긋하게 90</option>
+            <option value="110" selected>신나게 110</option>
+            <option value="130">빠르게 130</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>난이도 선택</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="level" value="1" checked>
+              <span><strong>1단계</strong><small>20 이내 · 구구단</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="level" value="2">
+              <span><strong>2단계</strong><small>세 자리 수 · 나눗셈</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="level" value="3">
+              <span><strong>3단계</strong><small>두 자리×두 자리 도전</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-start btn-pulse btn-big">연주 시작</button>
+      </form>
+
+      <div class="calibration-box">
+        <h2>소리 지연 보정</h2>
+        <p id="calibration-status">아직 보정하지 않았습니다. 박자를 들으며 넓은 버튼을 8번 두드려 보세요.</p>
+        <button type="button" id="calibrate-open" class="btn btn-ghost">보정 시작하기</button>
+      </div>
+
+      <p id="record-summary" class="record-summary" aria-live="polite"></p>
+    </section>
+
+    <!-- 보정 화면 -->
+    <section id="screen-calibrate" aria-labelledby="calibrate-title" hidden>
+      <h1 id="calibrate-title" tabindex="-1">박자를 두드려 주세요</h1>
+      <p class="lede">100 BPM 박자가 들립니다. 큰 버튼을 박자에 맞춰 8번 두드려 주세요.</p>
+      <div class="beat-dots" aria-hidden="true"><span class="beat-dot"></span><span class="beat-dot"></span><span class="beat-dot"></span><span class="beat-dot"></span></div>
+      <button type="button" id="tap-pad" class="tap-pad">두드리기 <strong id="tap-count">0 / 8</strong></button>
+      <p id="calibrate-feedback" class="feedback" aria-live="polite"></p>
+      <div class="button-row">
+        <button type="button" id="calibrate-finish" class="btn btn-start" disabled>끝내고 저장</button>
+        <button type="button" id="calibrate-cancel" class="btn btn-ghost">취소</button>
+      </div>
+    </section>
+
+    <!-- 플레이 화면 -->
+    <section id="screen-play" aria-labelledby="play-title" hidden>
+      <h1 id="play-title" class="visually-hidden" tabindex="-1">문제 풀이 중</h1>
+
+      <div class="beat-dots" aria-hidden="true"><span class="beat-dot"></span><span class="beat-dot"></span><span class="beat-dot"></span><span class="beat-dot"></span></div>
+      <p class="hud">점수 <strong id="hud-score">0</strong> · 콤보 <strong id="hud-combo">0</strong> · 문제 <strong id="hud-count">1 / 10</strong> · 현재 속도 <strong id="hud-bpm">110 BPM</strong></p>
+
+      <p class="question" id="question-text">7 + 5 = ?</p>
+      <p class="help">박자에 맞춰 보기 버튼(키보드 1~4)을 눌러 답하세요.</p>
+      <div class="choices" id="choices" role="group" aria-label="보기 선택"></div>
+      <p id="feedback" class="feedback" aria-live="polite" aria-atomic="true"></p>
+
+      <div id="play-done" hidden>
+        <p class="done-text" id="done-text"></p>
+        <div class="button-row">
+          <button type="button" id="again-button" class="btn btn-start btn-pulse">다시 하기</button>
+          <button type="button" class="btn btn-ghost home-button">처음으로</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>리듬 수학 게임 · 소리를 켜고 플레이하면 박자에 맞추기 쉽습니다.</p></div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

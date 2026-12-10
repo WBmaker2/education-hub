@@ -20,7 +20,7 @@ export function progressFromUrl(url = globalThis.location?.search ?? '') {
 }
 
 function hubLinks() {
-  return document.querySelectorAll('a[href*="education-hub"]');
+  return document.querySelectorAll('a[href*="education-hub"], a[href^="../../"]');
 }
 
 export function reportProgress(id, percent) {

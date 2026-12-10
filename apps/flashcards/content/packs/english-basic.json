@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "english-basic",
+  "title": "초등 영어 기본 단어 24",
+  "subject": "영어",
+  "grades": [
+    "초등 3~6"
+  ],
+  "cards": [
+    {
+      "id": "en01",
+      "front": "apple",
+      "back": "사과",
+      "hint": "빨간 과일, 백설공주 이야기 속 과일",
+      "example": "I eat an apple every day."
+    },
+    {
+      "id": "en02",
+      "front": "banana",
+      "back": "바나나",
+      "hint": "길고 노란 과일, 원숭이가 좋아해요",
+      "example": "The banana is yellow."
+    },
+    {
+      "id": "en03",
+      "front": "book",
+      "back": "책",
+      "hint": "읽는 물건",
+      "example": "I read a book at school."
+    },
+    {
+      "id": "en04",
+      "front": "school",
+      "back": "학교",
+      "hint": "공부하러 가는 곳",
+      "example": "My school is near my house."
+    },
+    {
+      "id": "en05",
+      "front": "friend",
+      "back": "친구",
+      "hint": "함께 노는 사람",
+      "example": "Minjun is my friend."
+    },
+    {
+      "id": "en06",
+      "front": "water",
+      "back": "물",
+      "hint": "마시는 투명한 액체",
+      "example": "Please give me some water."
+    },
+    {
+      "id": "en07",
+      "front": "happy",
+      "back": "행복한",
+      "hint": "기분이 좋을 때의 반대말 쌍 (슬픈의 반대)",
+      "example": "I am happy today."
+    },
+    {
+      "id": "en08",
+      "front": "run",
+      "back": "달리다",
+      "hint": "빨리 움직이는 동작",
+      "example": "We run in the park."
+    },
+    {
+      "id": "en09",
+      "front": "sing",
+      "back": "노래하다",
+      "hint": "목소리로 노래를 부르다",
+      "example": "She can sing well."
+    },
+    {
+      "id": "en10",
+      "front": "read",
+      "back": "읽다",
+      "hint": "글자를 눈으로 따라가다",
+      "example": "Read this story with me."
+    },
+    {
+      "id": "en11",
+      "front": "mountain",
+      "back": "산",
+      "hint": "높이 솟은 땅",
+      "example": "That mountain is very high."
+    },
+    {
+      "id": "en12",
+      "front": "river",
+      "back": "강",
+      "hint": "길게 흐르는 물줄기",
+      "example": "A river runs by our village."
+    },
+    {
+      "id": "en13",
+      "front": "sun",
+      "back": "태양",
+      "hint": "낮에 빛나는 별",
+      "example": "The sun is bright today."
+    },
+    {
+      "id": "en14",
+      "front": "moon",
+      "back": "달",
+      "hint": "밤하늘에 뜨는 것",
+      "example": "The moon is round tonight."
+    },
+    {
+      "id": "en15",
+      "front": "star",
+      "back": "별",
+      "hint": "밤하늘에 반짝이는 것들",
+      "example": "Stars twinkle in the sky."
+    },
+    {
+      "id": "en16",
+      "front": "flower",
+      "back": "꽃",
+      "hint": "봄에 피는 색색의 것",
+      "example": "A red flower is pretty."
+    },
+    {
+      "id": "en17",
+      "front": "tree",
+      "back": "나무",
+      "hint": "잎이 달린 큰 식물",
+      "example": "Birds sit in the tree."
+    },
+    {
+      "id": "en18",
+      "front": "dog",
+      "back": "개",
+      "hint": "멍멍 우는 동물",
+      "example": "My dog likes to play."
+    },
+    {
+      "id": "en19",
+      "front": "cat",
+      "back": "고양이",
+      "hint": "야옹 우는 동물",
+      "example": "The cat is sleeping."
+    },
+    {
+      "id": "en20",
+      "front": "bird",
+      "back": "새",
+      "hint": "하늘을 나는 동물",
+      "example": "A bird sings in the morning."
+    },
+    {
+      "id": "en21",
+      "front": "fish",
+      "back": "물고기",
+      "hint": "물속에서 헤엄치는 동물",
+      "example": "Fish swim in the river."
+    },
+    {
+      "id": "en22",
+      "front": "house",
+      "back": "집",
+      "hint": "사는 곳",
+      "example": "Their house is big."
+    },
+    {
+      "id": "en23",
+      "front": "door",
+      "back": "문",
+      "hint": "여닫는 출입구",
+      "example": "Close the door, please."
+    },
+    {
+      "id": "en24",
+      "front": "window",
+      "back": "창문",
+      "hint": "밖을 내다보는 구멍",
+      "example": "Open the window."
+    }
+  ],
+  "grade": "초등 3~6",
+  "unit": "기본 단어"
+}

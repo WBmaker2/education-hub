@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>코딩 미니게임 놀이터</title>
+  <meta name="description" content="블록을 조립해 로봇을 움직이는 코딩 미니게임 미션">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e4002b">
+</head>
+<body>
+  <a class="skip-link" href="#main">게임 화면으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="mark"><span class="mark-num">09</span> 코딩 미니게임 놀이터</p>
+      <a class="btn btn-ghost" href="../../">허브로 돌아가기</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p id="storage-banner" class="storage-banner" hidden>
+      저장 공간을 사용할 수 없어 기록이 이 화면에서만 유지됩니다.
+    </p>
+    <p id="load-error" class="load-error" hidden>미션을 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>
+
+    <section aria-labelledby="play-title">
+      <h1 id="play-title" tabindex="-1">로봇을 조종해 별을 모아 보세요</h1>
+      <p class="lede">블록을 아래에 쌓고 실행하면 로봇이 그대로 움직여요. 막히면 힌트를 단계별로 열어 보세요.</p>
+
+      <div class="field">
+        <label for="mission-select">미션 선택</label>
+        <select id="mission-select" disabled></select>
+      </div>
+      <p id="mission-goal" class="goal-text" aria-live="polite"></p>
+      <div id="board" class="board" role="grid" aria-label="미션 보드"></div>
+      <p class="legend">로봇 <span class="legend-robot">🤖</span> · 별 <span class="legend-star">⭐</span> · 목표 <span class="legend-goal">🚩</span> · 벽 <span class="legend-wall">⬛</span></p>
+
+      <h2>블록 놓기</h2>
+      <div class="palette" role="group" aria-label="블록 팔레트">
+        <button type="button" class="btn block-btn" data-add="forward">앞으로 가기</button>
+        <button type="button" class="btn block-btn" data-add="turnLeft">왼쪽으로 돌기</button>
+        <button type="button" class="btn block-btn" data-add="turnRight">오른쪽으로 돌기</button>
+        <button type="button" class="btn block-btn" data-add="repeat">반복하기</button>
+        <button type="button" class="btn block-btn" data-add="ifFrontClear">앞이 비었으면</button>
+      </div>
+
+      <h2>내 프로그램</h2>
+      <ol id="program-list" class="program-list" aria-label="조립한 블록 목록"></ol>
+      <p id="program-empty" class="empty-note">아직 블록이 없어요. 위에서 블록을 골라 쌓아 보세요.</p>
+
+      <div class="button-row">
+        <button type="button" id="run-button" class="btn btn-start btn-pulse btn-big">실행하기</button>
+        <button type="button" id="stop-button" class="btn btn-ghost" hidden>실행 멈추기</button>
+        <button type="button" id="clear-button" class="btn btn-ghost">지우기</button>
+        <button type="button" id="hint-button" class="btn btn-ghost">힌트 보기</button>
+      </div>
+      <p id="hint-text" class="hint" hidden></p>
+      <p id="run-feedback" class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <div class="button-row"><button type="button" id="pseudocode-button" class="btn btn-ghost">코드 보기</button><button type="button" id="rewind-button" class="btn btn-ghost">처음부터 다시 보기</button></div>
+      <pre id="pseudocode" class="pseudocode" hidden></pre>
+      <p id="record-summary" class="record-summary" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>코딩 미니게임 놀이터 · 만든 프로그램과 완료 기록은 이 브라우저에만 저장됩니다.</p></div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

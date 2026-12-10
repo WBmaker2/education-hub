@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>데이터 탐정 통계 놀이</title>
+  <meta name="description" content="그래프와 통계로 단서를 추리하는 탐정 게임, 내 데이터를 직접 그려 보는 실험실">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e4002b">
+</head>
+<body>
+  <a class="skip-link" href="#main">게임 화면으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="mark"><span class="mark-num">04</span> 데이터 탐정 통계 놀이</p>
+      <a class="btn btn-ghost" href="../../">허브로 돌아가기</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p id="storage-banner" class="storage-banner" hidden>
+      저장 공간을 사용할 수 없어 기록이 이 화면에서만 유지됩니다.
+    </p>
+    <p id="load-error" class="load-error" hidden>미션 데이터를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>
+
+    <!-- 설정 화면 -->
+    <section id="screen-setup" aria-labelledby="setup-title">
+      <h1 id="setup-title" tabindex="-1">사건을 골라주세요</h1>
+      <p class="lede">그래프를 읽고 통계로 답을 추리하는 탐정이 되어 보세요. 또는 내 데이터를 직접 그려 볼 수도 있어요.</p>
+
+      <form id="setup-form">
+        <fieldset>
+          <legend>놀이 방법</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="mode" value="mission" checked>
+              <span><strong>미션 탐험</strong><small>사건 데이터에서 질문 풀기 (미션마다 6~8개)</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="mode" value="lab">
+              <span><strong>자유 실험실</strong><small>내 데이터를 입력해 실시간 차트 만들기</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field" id="mission-field">
+          <label for="mission-select">미션 선택</label>
+          <select id="mission-select" name="mission" disabled></select>
+        </div>
+
+        <button type="submit" class="btn btn-start btn-pulse btn-big" id="start-button">수사 시작</button>
+      </form>
+
+      <p id="record-summary" class="record-summary" aria-live="polite"></p>
+    </section>
+
+    <!-- 미션 화면 -->
+    <section id="screen-mission" aria-labelledby="mission-title" hidden>
+      <h1 id="mission-title" tabindex="-1"></h1>
+      <p id="mission-story" class="story"></p>
+
+      <div class="chart-tools" role="group" aria-label="그래프 종류">
+        <button type="button" class="btn btn-ghost chart-type" data-chart="bar" aria-pressed="true">막대 그래프</button>
+        <button type="button" class="btn btn-ghost chart-type" data-chart="pie" aria-pressed="false">원 그래프</button>
+      </div>
+      <div id="mission-chart" class="chart-box"></div>
+
+      <details class="data-table-wrap">
+        <summary>표로 보기</summary>
+        <table class="data-table">
+          <thead><tr><th scope="col">항목</th><th scope="col">값</th></tr></thead>
+          <tbody id="mission-table-body"></tbody>
+        </table>
+      </details>
+
+      <p class="hud">점수 <strong id="mission-score">0</strong> · 콤보 <strong id="mission-combo">0</strong> · 단서 <strong id="mission-count">1 / 6</strong></p>
+      <p class="question" id="mission-prompt"></p>
+      <div class="choices" id="mission-choices" role="group" aria-label="보기"></div>
+      <p id="mission-feedback" class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" id="mission-hint-button" class="btn btn-ghost">추리 힌트</button>
+      <p id="mission-hint" class="hint" hidden></p>
+
+      <div id="mission-done" hidden>
+        <p class="done-text" id="mission-done-text"></p>
+        <div class="button-row">
+          <button type="button" id="mission-next" class="btn btn-start btn-pulse">다음 미션</button>
+          <button type="button" id="mission-again" class="btn btn-ghost">다시 수사</button>
+          <button type="button" class="btn btn-ghost home-button">처음으로</button>
+        </div>
+      </div>
+      <p><button type="button" class="btn btn-ghost home-button">처음으로</button></p>
+    </section>
+
+    <!-- 자유 실험실 -->
+    <section id="screen-lab" aria-labelledby="lab-title" hidden>
+      <h1 id="lab-title" tabindex="-1">자유 실험실</h1>
+      <p class="lede">항목 이름과 값을 넣으면 그래프와 통계가 바로 바뀝니다.</p>
+
+      <div id="lab-rows" class="lab-rows"></div>
+      <div class="button-row"><button type="button" id="lab-template" class="btn btn-ghost">설문 템플릿 불러오기</button><button type="button" id="lab-download" class="btn btn-ghost">그래프 이미지 저장</button><button type="button" id="lab-compare" class="btn btn-ghost">두 데이터 겹쳐 보기</button></div>
+      <div class="button-row">
+        <button type="button" id="lab-add" class="btn btn-ghost">항목 추가</button>
+      </div>
+      <p id="lab-error" class="lab-error" role="alert" hidden></p>
+
+      <div class="chart-tools" role="group" aria-label="그래프 종류">
+        <button type="button" class="btn btn-ghost lab-chart-type" data-chart="bar" aria-pressed="true">막대 그래프</button>
+        <button type="button" class="btn btn-ghost lab-chart-type" data-chart="pie" aria-pressed="false">원 그래프</button>
+      </div>
+      <div id="lab-chart" class="chart-box"></div>
+
+      <h2 class="stats-title">자동 통계</h2>
+      <dl class="stats-grid" id="lab-stats">
+        <div><dt>항목 수</dt><dd id="stat-count">-</dd></div>
+        <div><dt>합계</dt><dd id="stat-total">-</dd></div>
+        <div><dt>평균</dt><dd id="stat-mean">-</dd></div>
+        <div><dt>가장 많음</dt><dd id="stat-max">-</dd></div>
+        <div><dt>가장 적음</dt><dd id="stat-min">-</dd></div>
+        <div><dt>차이 (최대-최소)</dt><dd id="stat-range">-</dd></div>
+      </dl>
+
+      <p><button type="button" class="btn btn-ghost home-button">처음으로</button></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>데이터 탐정 통계 놀이 · 기록은 이 브라우저에만 저장됩니다.</p></div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

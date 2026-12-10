@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D 역사·지리 탐험</title>
+  <meta name="description" content="3D 공간을 돌아다니며 역사·지리 이야기를 탐험하는 게임">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e4002b">
+</head>
+<body>
+  <a class="skip-link" href="#main">탐험 화면으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="mark"><span class="mark-num">10</span> 3D 역사·지리 탐험</p>
+      <a class="btn btn-ghost" href="../../">허브로 돌아가기</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p id="storage-banner" class="storage-banner" hidden>
+      저장 공간을 사용할 수 없어 기록이 이 화면에서만 유지됩니다.
+    </p>
+    <p id="load-error" class="load-error" hidden>탐험 데이터를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>
+
+    <section aria-labelledby="explore-title">
+      <h1 id="explore-title" tabindex="-1">한강을 따라 떠나는 시간 여행</h1>
+      <p class="lede">WASD와 방향키로 걷고, 마우스를 끌면 둘러볼 수 있어요. 장소에 가까이 가면 이야기가 열립니다.</p>
+
+      <p class="field"><label for="world-select">탐험 월드</label><select id="speed-select" aria-label="이동 속도"><option value="walk">걷기</option><option value="fast">자전거</option></select><select id="world-select"><option value="han-river.json">한강 여정</option><option value="mountain.json">백두산 등반</option></select></p>
+      <p class="hud"><span id="fps-readout">FPS 측정 중…</span> · 방문한 장소 <strong id="visited-count">0 / 6</strong> · 이동 거리 <strong id="distance-readout">0</strong> m</p>
+      <div id="explore-start" class="explore-start">
+        <p>3D 화면은 시작 버튼을 누를 때 불러옵니다. 처음 화면은 가볍게 열립니다.</p>
+        <button type="button" id="explore-begin" class="btn btn-start btn-pulse">3D 탐험 시작</button>
+        <p id="explore-loading" class="status-text" hidden>3D 화면을 불러오는 중입니다…</p>
+      </div>
+      <div id="canvas-wrap" class="canvas-wrap" hidden>
+        <canvas id="gl" width="960" height="540" aria-label="3D 탐험 화면. WASD와 방향키로 이동합니다."></canvas>
+        <p id="webgl-fallback" class="webgl-fallback" hidden>이 기기에서는 3D 화면을 쓸 수 없어요. 아래 이야기 읽기로 대신 탐험해 보세요.</p>
+      </div>
+
+      <div class="touch-controls" aria-label="이동 버튼">
+        <span aria-hidden="true"></span>
+        <button type="button" class="btn btn-ghost touch-btn" data-move="forward" aria-label="앞으로 이동">▲</button>
+        <span aria-hidden="true"></span>
+        <button type="button" class="btn btn-ghost touch-btn" data-move="left" aria-label="왼쪽으로 이동">◀</button>
+        <button type="button" class="btn btn-ghost touch-btn" data-move="back" aria-label="뒤로 이동">▼</button>
+        <button type="button" class="btn btn-ghost touch-btn" data-move="right" aria-label="오른쪽으로 이동">▶</button>
+      </div>
+
+      <h2>장소 이야기</h2>
+      <p class="help">장소에 가까이 가거나, 아래 목록에서 장소를 눌러도 이야기가 열립니다.</p>
+      <ul id="landmark-list" class="landmark-list"></ul>
+
+      <div id="story-panel" class="story-panel" hidden>
+        <h3 id="story-place-title"></h3>
+        <p id="story-text" class="story-text"></p>
+        <div id="story-choices" class="choice-list" role="group" aria-label="다음 행동 선택"></div>
+        <p id="story-ending" class="ending-tag" hidden></p>
+        <div class="button-row">
+          <button type="button" id="story-close" class="btn btn-ghost">닫기 (계속 탐험)</button>
+        </div>
+      </div>
+
+      <p id="explore-status" class="status-text" aria-live="polite"></p>
+      <p id="record-summary" class="record-summary" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>3D 역사·지리 탐험 · 진행도는 이 브라우저에만 저장됩니다. 마우스를 끌어 둘러보고, WASD·방향키·버튼으로 이동합니다.</p></div>
+  </footer>
+
+  <script type="module" src="js/app.js?v=world2"></script>
+</body>
+</html>
