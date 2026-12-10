@@ -1,5 +1,7 @@
 import { validateGames, filterGames, collectOptions } from './registry.js';
 import { CHANGELOG_HTML } from './changelog.js';
+import { registerServiceWorker } from './pwa.js';
+import { progressFromUrl, loadHubProgress, saveHubProgress, mergeProgress } from './progress.js';
 
 const els = {
   list: document.querySelector('#game-list'),
@@ -15,6 +17,7 @@ const els = {
 };
 
 let games = [];
+let hubProgress = {};
 
 function fillSelect(select, options) {
   select.replaceChildren(new Option('전체', '전체'));
@@ -53,6 +56,26 @@ function cardElement(game, index) {
 
   li.append(idx, title, summary, tags, phase);
 
+  // 진도 표시: 게임이 돌려준 progress 파라미터(또는 저장된 값)
+  const pct = hubProgress[game.id] ?? 0;
+  if (pct > 0) {
+    const bar = document.createElement('div');
+    bar.className = 'progress-bar';
+    bar.setAttribute('role', 'progressbar');
+    bar.setAttribute('aria-valuemin', '0');
+    bar.setAttribute('aria-valuemax', '100');
+    bar.setAttribute('aria-valuenow', String(pct));
+    bar.setAttribute('aria-label', `${game.title} 진행률 ${pct}%`);
+    const fill = document.createElement('div');
+    fill.className = 'progress-fill';
+    fill.style.width = `${pct}%`;
+    bar.append(fill);
+    const label = document.createElement('p');
+    label.className = 'progress-label';
+    label.textContent = pct >= 100 ? '완료했어요!' : `진행률 ${pct}%`;
+    li.append(bar, label);
+  }
+
   if (live) {
     const link = document.createElement('a');
     link.className = 'btn btn-start btn-pulse';
@@ -84,6 +107,9 @@ function render() {
 }
 
 async function init() {
+  // 게임이 돌려준 진도 파라미터를 저장된 진행률에 병합한다.
+  hubProgress = mergeProgress(loadHubProgress(globalThis.localStorage ?? { getItem: () => null, setItem: () => {} }), progressFromUrl());
+  saveHubProgress(globalThis.localStorage ?? { getItem: () => null, setItem: () => {} }, hubProgress);
   els.dialogBody.innerHTML = CHANGELOG_HTML;
   document.querySelector('#changelog-open').addEventListener('click', () => els.dialog.showModal());
   document.querySelector('#changelog-close').addEventListener('click', () => els.dialog.close());
@@ -116,3 +142,4 @@ async function init() {
 }
 
 init();
+registerServiceWorker();

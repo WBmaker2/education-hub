@@ -1,0 +1,17 @@
+{
+  "name": "교육 게임 허브",
+  "short_name": "교육 게임 허브",
+  "description": "교육용 게임 10종을 한곳에서 찾는 허브",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e4002b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
