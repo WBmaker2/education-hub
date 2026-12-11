@@ -4,7 +4,7 @@ import { createStorage } from './shared/storage.js';
 import { validateCardPack } from './card-pack.js';
 import { shuffle, buildMatchTiles, isMatch, buildQuiz, recordReview, dueCards, emojiHintFor, speechLangFor, filterKnownOnly, deckGoalProgress } from './flashcard-logic.js';
 import { registerServiceWorker, initPwa } from './pwa.js';
-import { reportComplete, reportProgress } from './progress.js';
+import { reportComplete, reportProgress, reportWeak } from './progress.js';
 
 const STORAGE_KEY = 'flashcards:v1';
 const DECK_FILES = [
@@ -12,6 +12,7 @@ const DECK_FILES = [
   { file: 'english-basic.json', label: '기본 단어 (영어)' },
   { file: 'idioms.json', label: '사자성어 (국어)' },
   { file: 'school-english.json', label: '학교 생활 영어 (영어)' },
+  { file: 'korean-grade45-vocab.json', label: '교과 어휘 (초등 4~5)' },
 ];
 const MATCH_PAIRS = 6;
 
@@ -150,6 +151,9 @@ function finishLearn() {
     `학습 끝! 이 덱에서 아는 카드 ${known.size}장, 아직 모르는 카드 ${unknown.length}장입니다. 오늘 복습할 카드 ${dueCount}장입니다.`;
   els.retryUnknown.disabled = unknown.length === 0;
   els.learnDone.hidden = false;
+  reportProgress('flashcards', learn.pack.cards.length ? Math.round((known.size / learn.pack.cards.length) * 100) : 0);
+  if (unknown.length > 0) reportWeak('flashcards', learn.pack.id);
+  if (unknown.length === 0 && learn.pack.cards.length > 0) reportComplete('flashcards');
   refreshRecord();
 }
 
@@ -308,6 +312,9 @@ function finishQuiz() {
   els.quizDoneText.textContent =
     `퀴즈 끝! ${quiz.questions.length}문제 중 ${quiz.correct}개를 맞혔고, 최고 콤보는 ${quiz.maxCombo}콤보, 점수는 ${quiz.score}점입니다.`;
   els.quizDone.hidden = false;
+  reportProgress('flashcards', quiz.questions.length ? Math.round((quiz.correct / quiz.questions.length) * 100) : 0);
+  if (quiz.correct < quiz.questions.length) reportWeak('flashcards', quiz.pack.id);
+  if (quiz.correct === quiz.questions.length && quiz.questions.length > 0) reportComplete('flashcards');
   refreshRecord();
   $('#quiz-again').focus();
 }

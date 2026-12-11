@@ -62,10 +62,16 @@ test('moveWorld/turnWorld: 방향 전환과 이동', () => {
 test('content/packs 전 월드: 스키마 통과 + 스토리 검증 + 랜드마크 존재', () => {
   const dir = new URL('../content/packs/', import.meta.url);
   const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
-  assert.deepEqual(files, ['han-river.json', 'mountain.json']);
+  assert.deepEqual(files, ['gyeongju.json', 'han-river.json', 'mountain.json']);
   for (const file of files) {
     const packFile = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
     assert.deepEqual(validateWorldPack(packFile), { ok: true, errors: [] }, file);
+    assert.ok(packFile.landmarks.length >= 6, file);
+    for (const lm of packFile.landmarks) {
+      assert.ok(lm.year, `${file}:${lm.id} year 없음`);
+      assert.ok(lm.coord, `${file}:${lm.id} coord 없음`);
+      assert.ok(Math.abs(lm.x) <= 45 && Math.abs(lm.z) <= 25, `${file}:${lm.id} 좌표 범위`);
+    }
   }
   const pack = JSON.parse(readFileSync(new URL('han-river.json', dir), 'utf8'));
   assert.deepEqual(validateStoryPack(pack.story), { ok: true, errors: [] });

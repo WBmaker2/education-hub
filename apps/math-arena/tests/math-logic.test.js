@@ -82,14 +82,22 @@ test('shuffleQuestions: 원본 유지, 같은 시드 재현', () => {
   assert.deepEqual([...a.map((x) => x.id)].sort(), ['a', 'b', 'c', 'd']);
 });
 
-test('content/packs/math-basic.json: 스키마 통과 + 12문항 이상', () => {
+test('content/packs/math-basic.json: 스키마 통과 + 24문항, 정답 검산', () => {
   const pack = JSON.parse(readFileSync(new URL('../content/packs/math-basic.json', import.meta.url), 'utf8'));
   assert.deepEqual(validateQuestionPack(pack), { ok: true, errors: [] });
-  assert.ok(pack.questions.length >= 12);
+  assert.ok(pack.questions.length >= 24);
   for (const q of pack.questions) {
     const { value } = evaluate(q.prompt);
     assert.equal(q.answer, value, q.prompt);
   }
+});
+
+test('content/packs/multiples.json: 24문항, 중복 없음', () => {
+  const pack = JSON.parse(readFileSync(new URL('../content/packs/multiples.json', import.meta.url), 'utf8'));
+  assert.deepEqual(validateQuestionPack(pack), { ok: true, errors: [] });
+  assert.ok(pack.questions.length >= 24);
+  assert.equal(new Set(pack.questions.map((q) => q.id)).size, pack.questions.length);
+  assert.equal(new Set(pack.questions.map((q) => q.prompt)).size, pack.questions.length);
 });
 
 test('wrongTypeCounts/recommendWrongType: 유형별 집계와 추천', async () => {

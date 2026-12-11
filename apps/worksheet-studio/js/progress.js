@@ -19,6 +19,40 @@ export function progressFromUrl(url = globalThis.location?.search ?? '') {
   return parseProgressParam(url);
 }
 
+// 약점 태그: 게임이 허브 링크에 ?weak=<id>:<tag>를 붙여 보낸다 (예: 오답 최다 유형, 모르는 카드 덱).
+// 태그는 영문 소문자·숫자·한글·하이픈만 허용하고 24자 이하로 제한한다.
+export function parseWeakParam(search) {
+  const params = new URLSearchParams(search ?? '');
+  const raw = params.get('weak');
+  if (!raw) return null;
+  const sep = raw.lastIndexOf(':');
+  if (sep <= 0) return null;
+  const id = raw.slice(0, sep);
+  const tag = raw.slice(sep + 1);
+  if (!/^[a-z0-9-]+$/.test(id)) return null;
+  if (!tag || tag.length > 24 || !/^[a-z0-9가-힣-]+$/.test(tag)) return null;
+  return { id, tag };
+}
+
+export function weakFromUrl(url = globalThis.location?.search ?? '') {
+  return parseWeakParam(url);
+}
+
+export function reportWeak(id, tag) {
+  if (!tag || typeof tag !== 'string') return;
+  const clean = tag.trim().slice(0, 24);
+  if (!/^[a-z0-9가-힣-]+$/.test(clean) || !/^[a-z0-9-]+$/.test(id)) return;
+  for (const link of hubLinks()) {
+    try {
+      const url = new URL(link.href);
+      url.searchParams.set('weak', `${id}:${clean}`);
+      link.href = url.toString();
+    } catch {
+      // 잘못된 href는 무시
+    }
+  }
+}
+
 function hubLinks() {
   return document.querySelectorAll('a[href*="education-hub"], a[href^="../../"]');
 }

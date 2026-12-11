@@ -138,7 +138,7 @@ test('content/packs/levels.json: 솔버로 전 레벨 풀 수 있음 + 스키마
   assert.deepEqual(files, ['levels.json']);
   const pack = JSON.parse(readFileSync(new URL('levels.json', dir), 'utf8'));
   assert.deepEqual(validatePuzzlePack(pack), { ok: true, errors: [] });
-  assert.ok(pack.levels.length >= 3);
+  assert.ok(pack.levels.length >= 12);
   for (const entry of pack.levels) {
     const lv = parseLevel(entry.id, entry.rows);
     const sol = solveLevel(lv);

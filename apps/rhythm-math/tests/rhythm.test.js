@@ -69,6 +69,20 @@ test('summarizeErrors: 오차 분포 요약', async () => {
   assert.equal(s.perfect, 3); // 10, -20, 80
 });
 
+test('timingReport: 등급별 개수와 요약 문구', async () => {
+  const { timingReport } = await import('../js/rhythm.js');
+  const report = timingReport([10, -20, 120, 250, 400]);
+  assert.equal(report.count, 5);
+  assert.deepEqual(report.grades, { PERFECT: 2, GOOD: 1, OK: 1, MISS: 1 });
+  assert.equal(report.meanAbsMs, 160);
+  assert.equal(report.maxAbsMs, 400);
+  assert.match(report.text, /PERFECT 2/);
+  assert.match(report.text, /평균 오차 160ms/);
+  const empty = timingReport([]);
+  assert.equal(empty.count, 0);
+  assert.deepEqual(empty.grades, { PERFECT: 0, GOOD: 0, OK: 0, MISS: 0 });
+});
+
 test('bpmPatternFor: 구간별 속도 패턴', async () => {
   const { bpmPatternFor } = await import('../js/rhythm.js');
   assert.equal(bpmPatternFor(0, 110), 110);

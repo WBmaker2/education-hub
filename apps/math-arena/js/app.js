@@ -6,7 +6,7 @@ import {
   OPERATION_LABELS, dailySeedFor, UNIT_TRACK,
 } from './math-logic.js?v=pack5';
 import { registerServiceWorker, initPwa } from './pwa.js';
-import { reportComplete } from './progress.js';
+import { reportComplete, reportProgress, reportWeak } from './progress.js';
 
 const STORAGE_KEY = 'math-arena:v1';
 const TOTAL_QUESTIONS = 10;
@@ -157,14 +157,26 @@ function renderProblem() {
   els.answerInput.focus();
 }
 
-let multiplesPack = null;
+const PACK_FILES = {
+  basic: 'content/packs/math-basic.json',
+  multiples: 'content/packs/multiples.json',
+};
+const packCache = new Map();
+let activePack = null;
 
-async function loadMultiplesPack() {
-  if (multiplesPack) return multiplesPack;
-  const res = await fetch('content/packs/multiples.json', { cache: 'no-store' });
+async function loadPack(name) {
+  const file = PACK_FILES[name] ?? PACK_FILES.basic;
+  if (packCache.has(file)) return packCache.get(file);
+  const res = await fetch(file, { cache: 'no-store' });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  multiplesPack = await res.json();
-  return multiplesPack;
+  const pack = await res.json();
+  packCache.set(file, pack);
+  return pack;
+}
+
+async function loadSelectedPack(data) {
+  activePack = await loadPack(String(data?.get('pack') ?? 'basic'));
+  return activePack;
 }
 
 function startRound({ mode, level }) {
@@ -181,7 +193,7 @@ function startRound({ mode, level }) {
     problems = generateSet(rng, level, TOTAL_QUESTIONS);
     total = problems.length;
   } else if (mode === 'pack') {
-    problems = packToProblems(multiplesPack, rng, TOTAL_QUESTIONS);
+    problems = packToProblems(activePack, rng, TOTAL_QUESTIONS);
     total = problems.length;
   } else {
     problems = generateSet(rng, level, TOTAL_QUESTIONS);
@@ -302,6 +314,9 @@ function finishRound(reason = 'done') {
   storage.set(STORAGE_KEY, saved);
 
   els.resultScore.textContent = `${finalScore}점`;
+  reportProgress('math-arena', finalTotal > 0 ? Math.round((finalCorrect / finalTotal) * 100) : 0);
+  const weakType = recommendWrongType(saved.wrong ?? []);
+  if (weakType) reportWeak('math-arena', weakType);
   if (finalCorrect >= finalTotal && finalTotal > 0) reportComplete('math-arena');
   els.resultCorrect.textContent = `${finalCorrect} / ${finalTotal}`;
   els.resultCombo.textContent = `${finalMaxCombo}콤보`;
@@ -348,8 +363,8 @@ async function restartFromFinish() {
     return;
   }
   const mode = String(data.get('mode'));
-  if (mode === 'pack' && !multiplesPack) {
-    try { await loadMultiplesPack(); } catch { showScreen('setup'); return; }
+  if (mode === 'pack') {
+    try { await loadSelectedPack(data); } catch { showScreen('setup'); return; }
   }
   startRound({ mode, level: Number(data.get('level')) });
 }
@@ -362,18 +377,18 @@ els.setupForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = new FormData(els.setupForm);
   const mode = String(data.get('mode'));
-  if (mode === 'pack' && !multiplesPack) {
+  if (mode === 'pack') {
     try {
-      await loadMultiplesPack();
+      await loadSelectedPack(data);
     } catch {
-      els.record.textContent = '약수·배수 팩을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
+      els.record.textContent = '단원 팩을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
       return;
     }
   }
   startRound({ mode, level: Number(data.get('level')) });
 });
 
-loadMultiplesPack().catch(() => { /* 시작 시점에 다시 시도 */ });
+loadPack('basic').then((pack) => { activePack = pack; }).catch(() => { /* 시작 시점에 다시 시도 */ });
 
 els.answerForm.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -406,8 +421,8 @@ document.querySelector('#again-button').addEventListener('click', async () => {
     return;
   }
   const mode = String(data.get('mode'));
-  if (mode === 'pack' && !multiplesPack) {
-    try { await loadMultiplesPack(); } catch { return; }
+  if (mode === 'pack') {
+    try { await loadSelectedPack(data); } catch { return; }
   }
   startRound({ mode, level: Number(data.get('level')) });
 });

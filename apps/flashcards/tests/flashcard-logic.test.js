@@ -110,7 +110,7 @@ test('validateCardPack: 중복 front 검출 (매칭 모호성 방지)', () => {
 test('content/packs 전 팩: 스키마 통과 + 문항 수 + 중복 없음', () => {
   const dir = new URL('../content/packs/', import.meta.url);
   const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
-  assert.deepEqual(files, ['english-basic.json', 'idioms.json', 'korean-vocab.json', 'school-english.json']);
+  assert.deepEqual(files, ['english-basic.json', 'idioms.json', 'korean-grade45-vocab.json', 'korean-vocab.json', 'school-english.json']);
   for (const f of files) {
     const pack = JSON.parse(readFileSync(new URL(f, dir), 'utf8'));
     const r = validateCardPack(pack);
@@ -128,6 +128,14 @@ test('팩 내용: 영어 팩은 앞면 영단어/뒷면 한글뜻, 사자성어�
   assert.match(eng.cards[0].back, /[가-힣]/);
   const idiom = read('idioms.json');
   assert.equal(idiom.cards.filter((c) => /[一-鿿]/.test(c.back) && c.back.includes('·')).length, idiom.cards.length);
+});
+
+test('korean-grade45-vocab 덱: 학년·단원 태그와 24장', () => {
+  const pack = JSON.parse(readFileSync(new URL('../content/packs/korean-grade45-vocab.json', import.meta.url), 'utf8'));
+  assert.equal(pack.grade, '초등 4~5');
+  assert.ok(pack.unit);
+  assert.equal(pack.cards.length, 24);
+  for (const c of pack.cards) assert.ok(c.example, c.id);
 });
 
 test('emojiHintFor: 앞면 단어의 이모지 힌트', async () => {

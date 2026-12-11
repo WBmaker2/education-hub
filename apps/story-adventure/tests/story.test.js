@@ -86,8 +86,8 @@ test('content/packs 전 스토리: 스키마 통과 + 결말 2개 이상 + 도�
     const r = validateStoryPack(pack);
     assert.deepEqual(r, { ok: true, errors: [] }, `${f}: ${r.errors.join(', ')}`);
     const endings = pack.nodes.filter((n) => n.ending);
-    assert.ok(endings.length >= 1, `${f} 결말 없음`);
-    assert.ok(pack.nodes.length >= 6, `${f} 노드 ${pack.nodes.length}개 부족`);
+    assert.ok(endings.length >= 2, `${f} 결말 ${endings.length}개 부족`);
+    assert.ok(pack.nodes.length >= 15, `${f} 노드 ${pack.nodes.length}개 부족`);
     const player = createPlayer(pack);
     assert.equal(player.current().id, 'start');
   }

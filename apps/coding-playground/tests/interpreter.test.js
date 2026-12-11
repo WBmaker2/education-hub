@@ -104,7 +104,12 @@ test('content/packs/missions.json: 스키마 통과 + 예시 해법으로 풀 �
   assert.deepEqual(files, ['missions.json']);
   const pack = JSON.parse(readFileSync(new URL('missions.json', dir), 'utf8'));
   assert.deepEqual(validateMissionsPack(pack), { ok: true, errors: [] });
-  assert.equal(pack.missions.length, 5);
+  assert.equal(pack.missions.length, 8);
+  const hasRepeat = (sol) => sol.some((b) => b && typeof b === 'object' && 'repeat' in b);
+  const hasCondition = (sol) => sol.some((b) => b && typeof b === 'object' && 'ifFrontClear' in b);
+  assert.ok(pack.missions.filter((m) => hasRepeat(m.solution)).length >= 2, '반복 미션 2종 이상');
+  assert.ok(pack.missions.filter((m) => hasCondition(m.solution)).length >= 2, '조건 미션 2종 이상');
+  assert.ok(pack.missions.filter((m) => !hasRepeat(m.solution) && !hasCondition(m.solution)).length >= 2, '순서 미션 2종 이상');
   for (const mission of pack.missions) {
     assert.ok(Array.isArray(mission.solution) && mission.solution.length > 0, `${mission.id} solution 없음`);
     const r = runProgram(mission.map, mission.solution);

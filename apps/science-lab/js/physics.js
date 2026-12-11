@@ -3,6 +3,22 @@
 
 export const GRAVITY = 9.8;
 
+/** 실험별 교과 단원 매핑(선택 화면 안내·수업 순서용). 키는 탭 id 접미사와 같다. */
+export const EXPERIMENT_UNITS = {
+  cannon: { title: '포물선 운동', unit: '운동과 힘', grade: '중등' },
+  pendulum: { title: '진자 운동', unit: '운동과 힘', grade: '중등' },
+  refraction: { title: '빛의 굴절', unit: '빛과 소리', grade: '초등 4~6' },
+  wave: { title: '파동', unit: '빛과 소리', grade: '초등 4~6' },
+  montecarlo: { title: '무작위 실험(π)', unit: '확률과 통계', grade: '중등' },
+};
+
+/** 수업에서 따라가는 권장 순서: 빛과 소리 → 운동과 힘 → 확률. */
+export const GUIDED_ORDER = ['refraction', 'wave', 'pendulum', 'cannon', 'montecarlo'];
+
+export function unitForExperiment(id) {
+  return EXPERIMENT_UNITS[id] ?? null;
+}
+
 function toRad(deg) { return (deg * Math.PI) / 180; }
 
 /** 발사체 위치: 속도·각도로 발사한 물체의 시각 t에서의 (x, y). y는 0 미만으로 내려가지 않는다. */

@@ -6,7 +6,6 @@
   <title>수학 아레나 배틀</title>
   <meta name="description" content="제한 시간 안에 문제를 풀며 콤보를 쌓는 수학 배틀 게임">
   <link rel="stylesheet" href="styles.css">
-  <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#e4002b">
 </head>
 <body>
@@ -51,7 +50,12 @@
             </label>
             <label class="choice">
               <input type="radio" name="mode" value="pack" id="pack-mode">
-              <span><strong>약수·배수 팩</strong><small>초등 5~6 단원 문제 10개</small></span>
+              <span><strong>단원 팩</strong><small>단원 문제 10개</small>
+                <select id="pack-select" name="pack" aria-label="단원 팩 선택">
+                  <option value="basic" selected>기초 연산 (초등 3~6)</option>
+                  <option value="multiples">약수와 배수 (초등 5~6)</option>
+                </select>
+              </span>
             </label>
           </div>
         </fieldset>

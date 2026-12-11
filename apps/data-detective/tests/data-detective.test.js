@@ -106,13 +106,14 @@ test('validateMissionPack: 정상 통과 / 평균 비정수·없는 focus 검출
   assert.equal(validateMissionPack(badFocus).ok, false);
 });
 
-test('content/packs 전 팩: 스키마 통과 + 미션 4개 (비교 미션 포함)', () => {
+test('content/packs 전 팩: 스키마 통과 + 미션 8개 (비교 미션 포함)', () => {
   const dir = new URL('../content/packs/', import.meta.url);
   const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
   assert.deepEqual(files, ['missions.json']);
   const pack = JSON.parse(readFileSync(new URL('missions.json', dir), 'utf8'));
   assert.deepEqual(validateMissionPack(pack), { ok: true, errors: [] });
-  assert.equal(pack.missions.length, 4);
+  assert.equal(pack.missions.length, 8);
+  assert.ok(pack.missions.filter((m) => m.compare?.otherLabel).length >= 3, '비교·추세 질문이 나오는 미션 3종 이상');
   for (const m of pack.missions) {
     const s = summarize(m.data);
     assert.equal(s.total % s.count, 0, `${m.id} 평균 정수여야 함`);

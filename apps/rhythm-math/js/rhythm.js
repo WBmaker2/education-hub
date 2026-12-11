@@ -50,6 +50,21 @@ export function summarizeErrors(errors) {
   };
 }
 
+/**
+ * 타이밍 리포트: 오차 목록을 등급별 개수와 요약 문구로 바꾼다.
+ * 결과 화면에서 자기 개선 지표로 보여 주는 용도다.
+ */
+export function timingReport(errors) {
+  const list = [...(errors ?? [])];
+  const summary = summarizeErrors(list);
+  const grades = { PERFECT: 0, GOOD: 0, OK: 0, MISS: 0 };
+  for (const err of list) grades[gradeTiming(err).label] += 1;
+  const text = list.length === 0
+    ? '타이밍 기록이 없습니다.'
+    : `PERFECT ${grades.PERFECT} · GOOD ${grades.GOOD} · OK ${grades.OK} · MISS ${grades.MISS}, 평균 오차 ${summary.meanAbs}ms (최대 ${summary.maxAbs}ms)입니다.`;
+  return { count: summary.count, meanAbsMs: summary.meanAbs, maxAbsMs: summary.maxAbs, grades, text };
+}
+
 // 문제 인덱스 구간별 BPM: 앞부분은 기본 속도, 뒤로 갈수록 조금씩 빠르게
 export function bpmPatternFor(questionIndex, baseBpm) {
   if (questionIndex < 3) return baseBpm;

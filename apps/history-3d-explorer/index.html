@@ -6,7 +6,6 @@
   <title>3D 역사·지리 탐험</title>
   <meta name="description" content="3D 공간을 돌아다니며 역사·지리 이야기를 탐험하는 게임">
   <link rel="stylesheet" href="styles.css">
-  <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#e4002b">
 </head>
 <body>
@@ -29,7 +28,7 @@
       <h1 id="explore-title" tabindex="-1">한강을 따라 떠나는 시간 여행</h1>
       <p class="lede">WASD와 방향키로 걷고, 마우스를 끌면 둘러볼 수 있어요. 장소에 가까이 가면 이야기가 열립니다.</p>
 
-      <p class="field"><label for="world-select">탐험 월드</label><select id="speed-select" aria-label="이동 속도"><option value="walk">걷기</option><option value="fast">자전거</option></select><select id="world-select"><option value="han-river.json">한강 여정</option><option value="mountain.json">백두산 등반</option></select></p>
+      <p class="field"><label for="world-select">탐험 월드</label><select id="speed-select" aria-label="이동 속도"><option value="walk">걷기</option><option value="fast">자전거</option></select><select id="world-select"><option value="han-river.json">한강 여정</option><option value="mountain.json">백두산 등반</option><option value="gyeongju.json">경주 유적 탐험</option></select></p>
       <p class="hud"><span id="fps-readout">FPS 측정 중…</span> · 방문한 장소 <strong id="visited-count">0 / 6</strong> · 이동 거리 <strong id="distance-readout">0</strong> m</p>
       <div id="explore-start" class="explore-start">
         <p>3D 화면은 시작 버튼을 누를 때 불러옵니다. 처음 화면은 가볍게 열립니다.</p>

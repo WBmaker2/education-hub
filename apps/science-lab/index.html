@@ -6,7 +6,6 @@
   <title>가상 과학 실험실</title>
   <meta name="description" content="포물선 운동, 진자, 빛의 굴절, 무작위 실험을 직접 돌려 보는 가상 실험실">
   <link rel="stylesheet" href="styles.css">
-  <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#e4002b">
 </head>
 <body>
@@ -27,13 +26,14 @@
     <section aria-labelledby="lab-title">
       <h1 id="lab-title" tabindex="-1">실험을 골라 직접 돌려보세요</h1>
       <p class="lede">슬라이더를 움직이면 그래프와 숫자가 바로 바뀝니다. 표로 보기에서 같은 내용을 표로도 확인할 수 있어요.</p>
+      <p class="lede">수업 순서 안내: 빛과 소리(빛의 굴절 → 파동) → 운동과 힘(진자 운동 → 포물선 운동) → 확률과 통계(무작위 실험).</p>
 
       <div class="tabs" role="tablist" aria-label="실험 선택">
-        <button type="button" role="tab" id="tab-cannon" aria-controls="panel-cannon" aria-selected="true" class="tab">포물선 운동</button>
-        <button type="button" role="tab" id="tab-pendulum" aria-controls="panel-pendulum" aria-selected="false" tabindex="-1" class="tab">진자 운동</button>
-        <button type="button" role="tab" id="tab-refraction" aria-controls="panel-refraction" aria-selected="false" tabindex="-1" class="tab">빛의 굴절</button>
-        <button type="button" role="tab" id="tab-wave" aria-controls="panel-wave" aria-selected="false" tabindex="-1" class="tab">파동</button>
-        <button type="button" role="tab" id="tab-montecarlo" aria-controls="panel-montecarlo" aria-selected="false" tabindex="-1" class="tab">무작위 실험(π)</button>
+        <button type="button" role="tab" id="tab-cannon" data-unit="운동과 힘" aria-controls="panel-cannon" aria-selected="true" class="tab">포물선 운동</button>
+        <button type="button" role="tab" id="tab-pendulum" data-unit="운동과 힘" aria-controls="panel-pendulum" aria-selected="false" tabindex="-1" class="tab">진자 운동</button>
+        <button type="button" role="tab" id="tab-refraction" data-unit="빛과 소리" aria-controls="panel-refraction" aria-selected="false" tabindex="-1" class="tab">빛의 굴절</button>
+        <button type="button" role="tab" id="tab-wave" data-unit="빛과 소리" aria-controls="panel-wave" aria-selected="false" tabindex="-1" class="tab">파동</button>
+        <button type="button" role="tab" id="tab-montecarlo" data-unit="확률과 통계" aria-controls="panel-montecarlo" aria-selected="false" tabindex="-1" class="tab">무작위 실험(π)</button>
       </div>
 
       <!-- 포물선 -->

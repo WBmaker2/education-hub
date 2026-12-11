@@ -10,11 +10,15 @@
       "choices": [
         {
           "label": "등대 쪽 X로 가기",
-          "next": "lighthouse"
+          "next": "map_detail"
         },
         {
           "label": "조개밭 X로 가기",
           "next": "shells"
+        },
+        {
+          "label": "모래성 쌓은 곳 가보기",
+          "next": "sandcastle"
         }
       ]
     },
@@ -24,7 +28,7 @@
       "choices": [
         {
           "label": "조개밭으로 가기",
-          "next": "shells"
+          "next": "bottle_detail"
         }
       ]
     },
@@ -34,7 +38,7 @@
       "choices": [
         {
           "label": "조수웅덩이에서 단서 찾기",
-          "next": "tidepool"
+          "next": "shell_pattern"
         }
       ]
     },
@@ -44,7 +48,7 @@
       "choices": [
         {
           "label": "화살표를 따라 바위섬으로 가기",
-          "next": "island"
+          "next": "creature_detail"
         }
       ]
     },
@@ -54,7 +58,7 @@
       "choices": [
         {
           "label": "도감 펼쳐 보기",
-          "next": "end"
+          "next": "book_detail"
         }
       ]
     },
@@ -62,6 +66,115 @@
       "id": "end",
       "text": "세 곳의 단서를 차례대로 풀어낸 탐험은 무사히 끝났어요. 지도를 읽고 방향을 확인하는 힘이 자랐습니다.",
       "ending": "탐험 완주 — 지도 단서를 차례로 풀어 바위섬의 보물을 찾았어요!"
+    },
+    {
+      "id": "map_detail",
+      "text": "지도를 뒤집어 보니 뒷면에 작은 화살표와 숫자가 적혀 있습니다. '등대 → 조개밭 → 조수웅덩이' 순서대로 표시를 따라가라는 뜻 같아요.",
+      "choices": [
+        {
+          "label": "등대 쪽 표시부터 가보기",
+          "next": "lighthouse"
+        },
+        {
+          "label": "두 번째 표시 조개밭으로 가보기",
+          "next": "shells"
+        }
+      ]
+    },
+    {
+      "id": "sandcastle",
+      "text": "모래성 꼭대기에는 작은 조개가 줄지어 놓여 있습니다. 조개를 세어 보니 지도 X 표시의 순서와 맞아떨어져요. 모래성 뒤에 묻힌 작은 깃발도 찾았습니다.",
+      "choices": [
+        {
+          "label": "깃발 방향대로 조개밭 가보기",
+          "next": "shells"
+        },
+        {
+          "label": "등대 표시부터 순서대로 가보기",
+          "next": "lighthouse"
+        }
+      ]
+    },
+    {
+      "id": "bottle_detail",
+      "text": "유리병 코르크에는 작은 조개 모양이 새겨져 있습니다. 병 안에서 쪽지와 함께 작은 열쇠 그림이 들어 있어요. 조개밭 상자와 맞는 열쇠 그림입니다.",
+      "choices": [
+        {
+          "label": "열쇠 그림을 들고 조개밭 가보기",
+          "next": "shells"
+        },
+        {
+          "label": "지도 순서대로 조개밭 가보기",
+          "next": "shells"
+        }
+      ]
+    },
+    {
+      "id": "shell_pattern",
+      "text": "상자 뚜껑에는 조개 문양이 새겨져 있고, 문양의 줄무늬가 화살표처럼 한 방향을 가리킵니다. 화살표 끝에는 조수웅덩이 그림이 그려져 있어요.",
+      "choices": [
+        {
+          "label": "화살표를 따라 조수웅덩이 가보기",
+          "next": "compass_detail"
+        }
+      ]
+    },
+    {
+      "id": "compass_detail",
+      "text": "나침반을 꺼내자 바늘이 조수웅덩이 방향을 가리키기 시작했습니다. 바늘을 따라가면 웅덩이 옆 바위까지 갈 수 있을 것 같아요.",
+      "choices": [
+        {
+          "label": "나침반을 따라 조수웅덩이 가보기",
+          "next": "tidepool"
+        },
+        {
+          "label": "지도 화살표를 따라 조수웅덩이 가보기",
+          "next": "tidepool"
+        }
+      ]
+    },
+    {
+      "id": "creature_detail",
+      "text": "웅덩이의 말미잘 옆에는 작은 게가 길을 안내하듯 옆으로 걸어갑니다. 게 뒤를 따라가니 바위 틈 화살표가 더 또렷하게 보여요.",
+      "choices": [
+        {
+          "label": "게를 따라 바위섬 준비하기",
+          "next": "island_prep"
+        },
+        {
+          "label": "화살표를 따라 바위섬 준비하기",
+          "next": "island_prep"
+        }
+      ]
+    },
+    {
+      "id": "island_prep",
+      "text": "바위섬에 오르기 전에 장화 끈을 고쳐 매고 물을 챙겼습니다. 미끄러운 바위를 조심조심 올라갑니다.",
+      "choices": [
+        {
+          "label": "바위섬 꼭대기로 오르기",
+          "next": "island"
+        }
+      ]
+    },
+    {
+      "id": "book_detail",
+      "text": "도감 첫 페이지에는 '바다 탐험대원에게'라는 글씨와 함께 빈 탐험 일기장이 끼워져 있습니다. 오늘 본 생물들을 적어 보라고요.",
+      "choices": [
+        {
+          "label": "도감 펼쳐 마지막 정답 보기",
+          "next": "end"
+        },
+        {
+          "label": "탐험 일기부터 쓰기",
+          "next": "end_log"
+        }
+      ]
+    },
+    {
+      "id": "end_log",
+      "text": "탐험대원들은 조수웅덩이에서 본 게와 말미잘, 등대에서 찾은 열쇠 그림까지 일기에 꼼꼼히 적었습니다. 일기장은 다음 탐험을 위한 지도가 되었어요.",
+      "ending": "기록 엔딩 — 탐험을 기록으로 남겨 다음 탐험의 지도를 만들었어요!"
     }
   ]
 }

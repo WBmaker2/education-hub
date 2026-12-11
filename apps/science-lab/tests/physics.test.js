@@ -97,6 +97,19 @@ test('validateParams: 범위 밖 값 거부, 정상 통과', () => {
   assert.equal(validateParams({ speed: 20, angleDeg: 200 }).ok, false);
 });
 
+test('EXPERIMENT_UNITS: 전 실험 탭을 단원이 덮음', async () => {
+  const { EXPERIMENT_UNITS, unitForExperiment, GUIDED_ORDER } = await import('../js/physics.js');
+  for (const id of ['cannon', 'pendulum', 'refraction', 'wave', 'montecarlo']) {
+    const info = unitForExperiment(id);
+    assert.ok(info, id);
+    assert.ok(info.unit, id);
+    assert.ok(info.grade, id);
+    assert.equal(EXPERIMENT_UNITS[id], info);
+  }
+  assert.equal(unitForExperiment('없는실험'), null);
+  assert.deepEqual([...GUIDED_ORDER].sort(), ['cannon', 'montecarlo', 'pendulum', 'refraction', 'wave']);
+});
+
 test('wave module: 파동 시뮬레이션 데이터', async () => {
   const { waveSamples, waveSpeed: ws } = await import('../js/physics.js');
   assert.equal(ws(2, 0.5), 1);

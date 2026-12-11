@@ -20,6 +20,7 @@
         <select id="profile-select" class="profile-select"></select>
         <button type="button" id="profile-add" class="btn btn-ghost">프로필 추가</button>
         <button type="button" id="progress-export" class="btn btn-ghost">진도 내보내기</button>
+        <button type="button" id="teacher-summary" class="btn btn-ghost">교사 요약 복사</button>
         <button type="button" id="progress-import-open" class="btn btn-ghost">진도 가져오기</button>
         <button type="button" id="progress-reset" class="btn btn-ghost">진도 초기화</button>
         <button type="button" id="changelog-open" class="btn btn-ghost">업데이트 내역</button>
@@ -56,6 +57,11 @@
     <section id="continue-section" class="curated" hidden>
       <h2>계속하기</h2>
       <p><a class="btn btn-start btn-pulse" href="#">계속하기</a></p>
+    </section>
+
+    <section id="review-section" class="curated" hidden>
+      <h2>오늘의 복습</h2>
+      <ul id="review-list" class="curated-list"></ul>
     </section>
 
     <section id="curated-section" class="curated" aria-labelledby="curated-title" hidden>

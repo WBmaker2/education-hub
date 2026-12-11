@@ -111,7 +111,7 @@ test('validateWorksheetPack: 정상 통과 / 필수 누락 실패', () => {
 test('content/packs 전 팩 스키마 통과 + 12문항 이상', () => {
   const dir = new URL('../content/packs/', import.meta.url);
   const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
-  assert.deepEqual(files, ['korean-words.json', 'math-grade4.json', 'math-grade5.json']);
+  assert.deepEqual(files, ['korean-words.json', 'math-grade4.json', 'math-grade5.json', 'math-grade6.json', 'science-light-sound.json']);
   for (const f of files) {
     const pack = JSON.parse(readFileSync(new URL(f, dir), 'utf8'));
     assert.deepEqual(validateWorksheetPack(pack), { ok: true, errors: [] }, f);
@@ -130,6 +130,21 @@ test('수학 팩 정답 재계산 (정수·소수 식)', () => {
       assert.ok(Math.abs(v - Number(q.answer)) < 1e-9, `${q.prompt} = ${q.answer}`);
     }
   }
+});
+
+test('새 팩 math-grade6/science-light-sound: 학년·단원 태그와 정답 존재', () => {
+  const read = (f) => JSON.parse(readFileSync(new URL(`../content/packs/${f}`, import.meta.url), 'utf8'));
+  const g6 = read('math-grade6.json');
+  assert.equal(g6.grade, '초등 6');
+  assert.ok(g6.unit);
+  assert.equal(g6.questions.length, 12);
+  for (const q of g6.questions) assert.ok(Number.isFinite(Number(q.answer)), q.id);
+  const sci = read('science-light-sound.json');
+  assert.equal(sci.grade, '초등 4');
+  assert.ok(sci.unit);
+  assert.equal(sci.questions.length, 12);
+  for (const q of sci.questions) assert.ok(String(q.answer).trim().length > 0, q.id);
+  assert.equal(new Set(sci.questions.map((q) => q.prompt)).size, 12);
 });
 
 test('sortQuestions: 난이도 힌트 길이 기준 정렬과 이동', async () => {

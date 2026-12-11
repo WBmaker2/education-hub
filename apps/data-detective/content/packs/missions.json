@@ -125,6 +125,126 @@
       "compare": {
         "otherLabel": "옆 반"
       }
+    },
+    {
+      "id": "plant-growth",
+      "title": "자라는 화분 일기",
+      "story": "화분에 심은 식물의 키를 매일 재었어요. 키가 어떻게 자라고 있는지 흐름을 추리해 보세요.",
+      "focusLabel": "수요일",
+      "countPrompt": "수요일의 식물 키는 몇 cm인가요?",
+      "data": [
+        {
+          "label": "월요일",
+          "value": 3
+        },
+        {
+          "label": "화요일",
+          "value": 5
+        },
+        {
+          "label": "수요일",
+          "value": 6
+        },
+        {
+          "label": "목요일",
+          "value": 8
+        },
+        {
+          "label": "금요일",
+          "value": 8
+        }
+      ],
+      "compare": {
+        "otherLabel": "월요일"
+      }
+    },
+    {
+      "id": "sports-vote",
+      "title": "좋아하는 운동 투표",
+      "story": "체육 시간에 하고 싶은 운동을 투표했어요. 가장 인기가 많은 운동과 두 번째를 비교해 보세요.",
+      "focusLabel": "축구",
+      "countPrompt": "축구는 모두 몇 표를 받았나요?",
+      "data": [
+        {
+          "label": "축구",
+          "value": 12
+        },
+        {
+          "label": "야구",
+          "value": 10
+        },
+        {
+          "label": "피구",
+          "value": 8
+        },
+        {
+          "label": "줄넘기",
+          "value": 10
+        }
+      ],
+      "compare": {
+        "otherLabel": "야구"
+      }
+    },
+    {
+      "id": "team-points",
+      "title": "모둠 점수 대결",
+      "story": "한 주 동안 모둠별로 모은 점수를 셌어요. 어느 모둠이 가장 높고, 점수가 오르는 흐름인지 살펴보세요.",
+      "focusLabel": "4모둠",
+      "countPrompt": "4모둠은 모두 몇 점을 모았나요?",
+      "data": [
+        {
+          "label": "1모둠",
+          "value": 18
+        },
+        {
+          "label": "2모둠",
+          "value": 20
+        },
+        {
+          "label": "3모둠",
+          "value": 16
+        },
+        {
+          "label": "4모둠",
+          "value": 22
+        },
+        {
+          "label": "5모둠",
+          "value": 24
+        }
+      ],
+      "compare": {
+        "otherLabel": "3모둠"
+      }
+    },
+    {
+      "id": "reading-months",
+      "title": "달마다 읽은 책",
+      "story": "한 해 동안 달마다 읽은 책의 수를 세었어요. 가장 많이 읽은 달과 처음 달을 비교해 보세요.",
+      "focusLabel": "12월",
+      "countPrompt": "12월에 읽은 책은 모두 몇 권인가요?",
+      "data": [
+        {
+          "label": "9월",
+          "value": 10
+        },
+        {
+          "label": "10월",
+          "value": 14
+        },
+        {
+          "label": "11월",
+          "value": 12
+        },
+        {
+          "label": "12월",
+          "value": 16
+        }
+      ],
+      "compare": {
+        "otherLabel": "9월"
+      }
     }
   ]
 }

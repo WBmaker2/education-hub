@@ -1,7 +1,7 @@
 import { validateGames, filterGames, collectOptions, searchGames, curatedStarters, learningPathForGrade, continueGame } from './registry.js?v=hub2';
 import { CHANGELOG_HTML } from './changelog.js';
 import { registerServiceWorker, initPwa } from './pwa.js';
-import { progressFromUrl, loadHubProgress, saveHubProgress, mergeProgressWithMeta, sortByRecent, progressLabel, clearHubProgress, dashboardSummary } from './hub-progress.js';
+import { progressFromUrl, weakFromUrl, loadHubProgress, saveHubProgress, mergeProgressWithMeta, sortByRecent, progressLabel, clearHubProgress, dashboardSummary, reviewRecommendations, teacherSummaryText } from './hub-progress.js';
 import { createProfile, listProfiles, selectProfile, currentProfileId, deleteProfile, exportProgress, importProgress, migrateLegacy, loadProfileProgress, saveProfileProgress } from './profiles.js';
 
 const els = {
@@ -138,6 +138,7 @@ function render() {
     ...filtered.map((g) => cardElement(g, games.indexOf(g))),
   );
   renderContinue();
+  renderReview();
   els.empty.hidden = filtered.length > 0;
   els.count.textContent = `게임 ${filtered.length}종`;
 }
@@ -150,8 +151,21 @@ async function init() {
   });
   setupProfileUi();
   loadActiveProgress();
-  // 게임이 돌려준 진도 파라미터를 저장된 진행률에 병합한다.
-  hubProgress = mergeProgressWithMeta(hubProgress, progressFromUrl());
+  // 게임이 돌려준 진도·약점 파라미터를 저장된 진행률에 병합한다.
+  const reported = progressFromUrl();
+  const weak = weakFromUrl();
+  if (reported) {
+    hubProgress = mergeProgressWithMeta(hubProgress, {
+      ...reported,
+      ...(weak && weak.id === reported.id ? { weak: weak.tag } : {}),
+    });
+  } else if (weak) {
+    hubProgress = mergeProgressWithMeta(hubProgress, {
+      id: weak.id,
+      percent: hubProgress[weak.id] ?? hubProgress.meta?.[weak.id]?.percent ?? 0,
+      weak: weak.tag,
+    });
+  }
   persistProgress();
   els.dialogBody.innerHTML = CHANGELOG_HTML;
   document.querySelector('#changelog-open').addEventListener('click', () => els.dialog.showModal());
@@ -206,6 +220,26 @@ function renderContinue() {
     link.href = game.url;
     link.textContent = `${game.title} 계속하기 (진행률 ${pct}%)`;
   }
+}
+
+function renderReview() {
+  const section = document.querySelector('#review-section');
+  const list = document.querySelector('#review-list');
+  if (!section || !list) return;
+  const recs = reviewRecommendations(games, hubProgress.meta ?? {});
+  section.hidden = recs.length === 0;
+  if (recs.length === 0) return;
+  const byId = new Map(games.map((g) => [g.id, g]));
+  list.replaceChildren(...recs.map((r) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.className = 'btn btn-start btn-pulse';
+    a.href = byId.get(r.id)?.url ?? '#';
+    a.textContent = `${r.title} 복습하기 (약한 유형: ${r.weak})`;
+    a.setAttribute('aria-label', `${r.title} 복습하기`);
+    li.append(a);
+    return li;
+  }));
 }
 
 function renderLearningPath(grade) {
@@ -308,6 +342,18 @@ function setupProfileUi() {
     selectProfile(storage, e.target.value);
     loadActiveProgress();
     render();
+  });
+
+  document.querySelector('#teacher-summary')?.addEventListener('click', async () => {
+    const sel = document.querySelector('#profile-select');
+    const profileName = sel?.selectedOptions?.[0]?.textContent ?? '';
+    const text = teacherSummaryText(games, hubProgress, profileName);
+    try {
+      await navigator.clipboard.writeText(text);
+      els.footerStatus.textContent = '교사 요약을 클립보드에 복사했어요.';
+    } catch {
+      els.footerStatus.textContent = '복사하지 못했어요. 브라우저 권한을 확인하세요.';
+    }
   });
 
   document.querySelector('#progress-export')?.addEventListener('click', async () => {

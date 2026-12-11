@@ -1,7 +1,7 @@
 import { createStorage } from './shared/storage.js';
 import { runProgram, validateMissionsPack } from './interpreter.js';
 import { registerServiceWorker, initPwa } from './pwa.js';
-import { reportComplete } from './progress.js';
+import { reportComplete, reportProgress, reportWeak } from './progress.js';
 
 const STORAGE_KEY = 'coding-playground:v1';
 const storage = createStorage();
@@ -316,6 +316,9 @@ $('#run-button').addEventListener('click', () => {
         completed: [...completed],
         hintUse: { ...(saved.hintUse ?? {}), [currentMission.id]: hintLevel },
       });
+      reportProgress('coding-playground', missions.length ? Math.round((completed.size / missions.length) * 100) : 0);
+      if (hintLevel > 0) reportWeak('coding-playground', currentMission.id);
+      if (completed.size >= missions.length && missions.length > 0) reportComplete('coding-playground');
       refreshRecord();
     } else {
       els.feedback.className = 'feedback is-bad';

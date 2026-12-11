@@ -9,6 +9,8 @@ const PACK_FILES = [
   { file: 'math-grade4.json', label: '큰 수의 덧셈과 뺄셈 (수학)' },
   { file: 'math-grade5.json', label: '소수 연산 (수학)' },
   { file: 'korean-words.json', label: '어휘의 뜻 쓰기 (국어)' },
+  { file: 'math-grade6.json', label: '비율과 백분율 (수학)' },
+  { file: 'science-light-sound.json', label: '빛과 소리 (과학)' },
 ];
 
 const storage = createStorage();

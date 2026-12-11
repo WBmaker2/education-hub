@@ -8,6 +8,7 @@ const STORAGE_KEY = 'history-3d-explorer:v1';
 const WORLD_FILES = [
   { file: 'han-river.json', label: '한강 여정' },
   { file: 'mountain.json', label: '백두산 등반' },
+  { file: 'gyeongju.json', label: '경주 유적 탐험' },
 ];
 let WORLD_FILE = new URLSearchParams(location.search).get('world') || WORLD_FILES[0].file;
 if (!WORLD_FILES.some((w) => w.file === WORLD_FILE)) WORLD_FILE = WORLD_FILES[0].file;

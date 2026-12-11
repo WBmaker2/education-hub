@@ -2,7 +2,7 @@ import { createRng, randInt } from './shared/rng.js';
 import { scoreAnswer } from './shared/scoring.js';
 import { createStorage } from './shared/storage.js';
 import { generateSet } from './math-logic.js';
-import { bpmToBeatMs, nearestBeatErrorMs, gradeTiming, calibrateOffset, summarizeErrors, bpmPatternFor } from './rhythm.js';
+import { bpmToBeatMs, nearestBeatErrorMs, gradeTiming, calibrateOffset, summarizeErrors, bpmPatternFor, timingReport } from './rhythm.js';
 import { registerServiceWorker, initPwa } from './pwa.js';
 import { reportComplete } from './progress.js';
 
@@ -314,8 +314,9 @@ function finishGame() {
   const saved = loadSaved();
   saveSaved({ bestScore: Math.max(saved.bestScore ?? 0, state.score) });
   const summary = summarizeErrors(state.errors);
+  const report = timingReport(state.errors);
   els.doneText.textContent =
-    `연주 끝! ${state.problems.length}문제 중 ${state.correct}개를 맞혔고, PERFECT 타이밍은 ${state.perfects}번, 점수는 ${state.score}점입니다. 평균 오차 ${summary.meanAbs}ms (최대 ${summary.maxAbs}ms)입니다.`;
+    `연주 끝! ${state.problems.length}문제 중 ${state.correct}개를 맞혔고, PERFECT 타이밍은 ${state.perfects}번, 점수는 ${state.score}점입니다. 평균 오차 ${summary.meanAbs}ms (최대 ${summary.maxAbs}ms)입니다. 타이밍 리포트: ${report.text}`;
   state = null;
   els.playDone.hidden = false;
   refreshSetup();

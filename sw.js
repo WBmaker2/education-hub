@@ -1,5 +1,5 @@
 // education-hub 서비스 워커 — 게임 자산을 캐시해 오프라인에서도 연다.
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 const CACHE_NAME = 'education-hub-' + CACHE_VERSION;
 const ASSETS = [
   './',
@@ -22,6 +22,25 @@ const ASSETS = [
 
 self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+// 설치 시 허브 핵심 자산을 미리 캐시한다 (앱 자산은 첫 방문 때 런타임 캐시).
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(ASSETS))
+      .then(() => self.skipWaiting())
+      .catch(() => { /* 일부 자산 실패는 무시하고 런타임 캐시에 맡긴다 */ }),
+  );
+});
+
+// 버전이 바뀐 캐시는 정리해 오래된 화면이 남지 않게 한다.
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
+  );
 });
 
 self.addEventListener('fetch', (event) => {
